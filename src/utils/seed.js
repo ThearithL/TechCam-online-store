@@ -5,7 +5,7 @@ import { buildUsers } from '@/data/users'
 import { buildOrders } from '@/data/orders'
 
 export const DEFAULT_SETTINGS = { language: 'en', currency: 'USD', exchangeRate: 4100, freeShippingThreshold: 100, deliveryFees: { standard: 3, express: 8 } }
-export const SEED_VERSION = '2'
+export const SEED_VERSION = '3'
 
 export function ensureSeed() {
   if (load('version') === SEED_VERSION) return
