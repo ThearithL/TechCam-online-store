@@ -1,29 +1,30 @@
-// Search + filter + sort. Filters combine with AND.
-export function filterProducts(list, f, catName = () => '') {
+import { hasDiscount, unitPrice } from './pricing'
+// Search + filter + sort. Filters combine with AND. Prices are compared on the price the customer pays.
+export function filterProducts(list, f, helpers = {}) {
+  const { catName = () => '', brandName = () => '' } = helpers
   const tokens = (f.q || '').toLowerCase().split(/\s+/).filter(Boolean)
   const r = list.filter((p) => {
     if (tokens.length) {
-      const hay = [p.name, p.brand, catName(p.category), ...Object.values(p.specifications || {})].join(' ').toLowerCase()
+      const hay = [p.name, p.sku, p.description, brandName(p.brandId), catName(p.categoryId), ...Object.values(p.specifications || {})].join(' ').toLowerCase()
       if (!tokens.every((t) => hay.includes(t))) return false
     }
-    if (f.category && p.category !== f.category) return false
-    if (f.brands?.length && !f.brands.includes(p.brand)) return false
-    if (f.min && p.price < f.min) return false
-    if (f.max && p.price > f.max) return false
-    if (f.rating && p.rating < f.rating) return false
+    if (f.category && p.categoryId !== f.category) return false
+    if (f.brands?.length && !f.brands.includes(p.brandId)) return false
+    const price = unitPrice(p)
+    if (f.min && price < f.min) return false
+    if (f.max && price > f.max) return false
     if (f.avail === 'in' && p.stock < 1) return false
     if (f.avail === 'out' && p.stock > 0) return false
-    if (f.discount && !(p.discount > 0)) return false
-    if (f.isNew && !p.newArrival) return false
+    if (f.discount && !hasDiscount(p)) return false
     return true
   })
+  const byNew = (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
   const sorts = {
-    featured: (a, b) => (b.featured - a.featured) || b.rating - a.rating,
-    newest: (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
-    'price-asc': (a, b) => a.price - b.price,
-    'price-desc': (a, b) => b.price - a.price,
-    best: (a, b) => b.sold - a.sold,
-    rated: (a, b) => b.rating - a.rating
+    featured: (a, b) => (Number(b.featured) - Number(a.featured)) || byNew(a, b),
+    newest: byNew,
+    'price-asc': (a, b) => unitPrice(a) - unitPrice(b),
+    'price-desc': (a, b) => unitPrice(b) - unitPrice(a),
+    best: (a, b) => (b.sold - a.sold) || byNew(a, b)
   }
-  return r.sort(sorts[f.sort] || sorts.featured)
+  return [...r].sort(sorts[f.sort] || sorts.featured)
 }

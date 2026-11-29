@@ -6,10 +6,11 @@ import { useI18n } from './useI18n'
 export function useShopActions() {
   const cart = useCartStore(), wl = useWishlistStore(), toast = useToast(), { t } = useI18n()
   function addToCart(p, color, qty = 1) {
-    const c = color || p.colors?.[0]?.name || ''
+    const c = color ?? p.colors?.[0]?.name ?? ''
     const r = cart.addItem(p.id, c, qty)
     if (r.ok) toast.push(t('toast.added', { name: p.name }), 'success')
     else if (r.reason === 'out') toast.push(t('toast.out'), 'error')
+    else if (r.reason === 'storage') toast.push(r.message, 'error', 7000)
     else toast.push(t('toast.max', { n: p.stock }), 'warning')
     return r
   }

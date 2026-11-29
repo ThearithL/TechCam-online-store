@@ -2,9 +2,11 @@
 import OrderTimeline from './OrderTimeline.vue'
 import StatusBadge from '@/components/common/StatusBadge.vue'
 import CartSummary from '@/components/cart/CartSummary.vue'
+import SafeImage from '@/components/common/SafeImage.vue'
+import { useProductStore } from '@/stores/products'
 import { useI18n } from '@/composables/useI18n'
 defineProps({ order: Object })
-const { t, date, money } = useI18n()
+const { t, date, money } = useI18n(), ps = useProductStore()
 </script>
 <template>
   <div class="space-y-5">
@@ -26,8 +28,8 @@ const { t, date, money } = useI18n()
     </div>
     <div class="card divide-y divide-slate-100">
       <div v-for="(i, k) in order.items" :key="k" class="flex items-center gap-3 p-3 sm:p-4">
-        <img :src="i.image" :alt="i.name" class="h-16 w-16 rounded-lg bg-slate-50 object-cover" />
-        <div class="min-w-0 flex-1"><RouterLink :to="`/product/${i.productId}`" class="line-clamp-2 text-sm font-semibold hover:text-blue-600">{{ i.name }}</RouterLink><p class="text-xs text-slate-500">{{ i.color }} × {{ i.qty }}</p></div>
+        <SafeImage :src="ps.byId(i.productId)?.images[0]" :alt="i.name" class="h-16 w-16 rounded-lg bg-slate-50 object-cover" />
+        <div class="min-w-0 flex-1"><RouterLink :to="`/product/${i.productId}`" class="line-clamp-2 text-sm font-semibold hover:text-blue-600">{{ i.name }}</RouterLink><p class="text-xs text-slate-500">{{ i.color ? i.color + ' × ' : '× ' }}{{ i.qty }}</p></div>
         <p class="text-sm font-bold tabular-nums">{{ money(i.unitPrice * i.qty) }}</p>
       </div>
     </div>

@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { Package, ShoppingBag, Users, DollarSign } from 'lucide-vue-next'
 import SalesChart from '@/components/admin/SalesChart.vue'
 import StatusBadge from '@/components/common/StatusBadge.vue'
+import SafeImage from '@/components/common/SafeImage.vue'
 import { useAdminStore } from '@/stores/admin'
 import { useI18n } from '@/composables/useI18n'
 const admin = useAdminStore(), { date, money } = useI18n(), days = ref(7)
@@ -21,12 +22,13 @@ const cards = computed(() => [['Total Products', admin.stats.products, Package],
         <SalesChart :data="data" />
       </section>
       <section class="card p-4"><h2 class="mb-3 font-bold">Popular products</h2>
-        <ul class="space-y-3"><li v-for="p in admin.popular" :key="p.id" class="flex items-center gap-3"><img :src="p.images[0]" :alt="p.name" class="h-10 w-10 rounded-md bg-slate-50 object-cover" /><span class="min-w-0 flex-1 truncate text-sm">{{ p.name }}</span><span class="text-xs text-slate-500">{{ p.sold }} sold</span></li></ul>
+        <p v-if="!admin.popular.length" class="py-6 text-center text-sm text-slate-500">No sales yet.</p>
+        <ul v-else class="space-y-3"><li v-for="p in admin.popular" :key="p.id" class="flex items-center gap-3"><SafeImage :src="p.images[0]" :alt="p.name" class="h-10 w-10 rounded-md bg-slate-50 object-cover" /><span class="min-w-0 flex-1 truncate text-sm">{{ p.name }}</span><span class="text-xs text-slate-500">{{ p.sold }} sold</span></li></ul>
       </section>
     </div>
     <section class="card overflow-hidden"><h2 class="p-4 font-bold">Recent orders</h2>
       <div class="overflow-x-auto"><table class="table-x"><thead><tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Status</th><th class="text-right">Total</th></tr></thead>
-        <tbody><tr v-for="o in admin.recentOrders" :key="o.id"><td><RouterLink :to="`/admin/orders/${o.id}`" class="font-semibold text-blue-600 hover:underline">{{ o.id }}</RouterLink></td><td>{{ o.customer.name }}</td><td>{{ date(o.createdAt) }}</td><td><StatusBadge :status="o.status" /></td><td class="text-right tabular-nums">{{ money(o.total) }}</td></tr></tbody></table></div>
+        <tbody><tr v-if="!admin.recentOrders.length"><td colspan="5" class="py-8 text-center text-slate-500">No orders yet.</td></tr><tr v-for="o in admin.recentOrders" :key="o.id"><td><RouterLink :to="`/admin/orders/${o.id}`" class="font-semibold text-blue-600 hover:underline">{{ o.id }}</RouterLink></td><td>{{ o.customer.name }}</td><td>{{ date(o.createdAt) }}</td><td><StatusBadge :status="o.status" /></td><td class="text-right tabular-nums">{{ money(o.total) }}</td></tr></tbody></table></div>
     </section>
   </div>
 </template>

@@ -20,7 +20,6 @@ watch(() => route.fullPath, () => { open.value = false })
       <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200 bg-white px-4 lg:px-6">
         <button class="icon-btn lg:hidden" aria-label="Open menu" @click="open = true"><Menu class="h-6 w-6" /></button>
         <h1 class="text-lg font-bold">{{ route.meta.title }}</h1>
-        <span class="badge bg-amber-100 text-amber-800">Demo</span>
         <span class="ml-auto hidden text-sm text-slate-500 sm:block">{{ auth.admin?.name }}</span>
         <RouterLink to="/" class="btn-ghost btn-sm">View store</RouterLink>
       </header>

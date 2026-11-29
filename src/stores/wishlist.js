@@ -1,17 +1,15 @@
 import { defineStore } from 'pinia'
-import { ref, computed, watch } from 'vue'
-import { load, save } from '@/utils/storage'
+import { ref, computed } from 'vue'
+import { wishlistService } from '@/services/wishlistService'
 import { useProductStore } from './products'
 
 export const useWishlistStore = defineStore('wishlist', () => {
   const ps = useProductStore()
-  const ids = ref(load('wishlist', []))
-  watch(ids, (v) => save('wishlist', v), { deep: true })
+  wishlistService.prune()
+  const ids = ref(wishlistService.ids())
+  wishlistService.subscribe(() => { ids.value = wishlistService.ids() })
   const products = computed(() => ids.value.map((id) => ps.byId(id)).filter(Boolean))
   const has = (id) => ids.value.includes(id)
   const count = computed(() => products.value.length)
-  function toggle(id) { if (has(id)) { ids.value = ids.value.filter((x) => x !== id); return false } ids.value.push(id); return true }
-  const remove = (id) => { ids.value = ids.value.filter((x) => x !== id) }
-  const clear = () => { ids.value = [] }
-  return { ids, products, count, has, toggle, remove, clear }
+  return { ids, products, count, has, toggle: (id) => { const r = wishlistService.toggle(id); return r.ok ? r.on : has(id) }, remove: (id) => wishlistService.remove(id), clear: () => wishlistService.clear() }
 })

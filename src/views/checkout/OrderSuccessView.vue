@@ -5,12 +5,13 @@ import { CheckCircle2, Copy, PackageX } from 'lucide-vue-next'
 import EmptyState from '@/components/common/EmptyState.vue'
 import OrderSummary from '@/components/checkout/OrderSummary.vue'
 import { useOrderStore } from '@/stores/orders'
+import { useProductStore } from '@/stores/products'
 import { useAuthStore } from '@/stores/auth'
 import { useToast } from '@/composables/useToast'
 import { useI18n } from '@/composables/useI18n'
-const route = useRoute(), os = useOrderStore(), auth = useAuthStore(), toast = useToast(), { t } = useI18n()
+const route = useRoute(), os = useOrderStore(), ps = useProductStore(), auth = useAuthStore(), toast = useToast(), { t } = useI18n()
 const order = computed(() => { const o = os.byId(route.params.orderId); return o && o.userId === auth.user?.id ? o : null })
-const items = computed(() => order.value?.items.map((i) => ({ image: i.image, name: i.name, color: i.color, qty: i.qty, price: i.unitPrice })))
+const items = computed(() => order.value?.items.map((i) => ({ image: ps.byId(i.productId)?.images[0], name: i.name, color: i.color, qty: i.qty, price: i.unitPrice })))
 async function copy() { try { await navigator.clipboard.writeText(order.value.id); toast.push(t('toast.copied')) } catch { toast.push(order.value.id, 'info', 6000) } }
 </script>
 <template>

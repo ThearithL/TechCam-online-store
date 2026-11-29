@@ -1,15 +1,15 @@
 <script setup>
 import { ref } from 'vue'
 import { isEmail } from '@/utils/validators'
-import { load, save } from '@/utils/storage'
+import { messageService } from '@/services/messageService'
 import { useI18n } from '@/composables/useI18n'
 const { t } = useI18n()
 const email = ref(''), error = ref(''), done = ref(false)
 function submit() {
   if (!isEmail(email.value)) { error.value = t('err.email'); done.value = false; return }
   error.value = ''
-  const list = load('newsletter', [])
-  if (!list.includes(email.value.trim())) save('newsletter', [...list, email.value.trim()])
+  const r = messageService.subscribeNewsletter(email.value)
+  if (!r.ok) { error.value = r.message; done.value = false; return }
   done.value = true; email.value = ''
 }
 </script>

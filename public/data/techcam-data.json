@@ -1,0 +1,229 @@
+{
+  "techcam:categories": [
+    {
+      "id": "cat_seed_laptops",
+      "slug": "laptops",
+      "name": {
+        "en": "Laptops",
+        "km": "ឡាបថប"
+      },
+      "description": {
+        "en": ""
+      },
+      "image": "/category-icons/laptops.svg",
+      "icon": "💻",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "cat_seed_desktop-computers",
+      "slug": "desktop-computers",
+      "name": {
+        "en": "Desktop Computers",
+        "km": "កុំព្យូទ័រតុ"
+      },
+      "description": {
+        "en": ""
+      },
+      "image": "/category-icons/desktop-computers.svg",
+      "icon": "🖥️",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "cat_seed_smartphones",
+      "slug": "smartphones",
+      "name": {
+        "en": "Smartphones",
+        "km": "ស្មាតហ្វូន"
+      },
+      "description": {
+        "en": ""
+      },
+      "image": "/category-icons/smartphones.svg",
+      "icon": "📱",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "cat_seed_tablets",
+      "slug": "tablets",
+      "name": {
+        "en": "Tablets",
+        "km": "ថេប្លេត"
+      },
+      "description": {
+        "en": ""
+      },
+      "image": "/category-icons/tablets.svg",
+      "icon": "📲",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "cat_seed_monitors",
+      "slug": "monitors",
+      "name": {
+        "en": "Monitors",
+        "km": "ម៉ូនីទ័រ"
+      },
+      "description": {
+        "en": ""
+      },
+      "image": "/category-icons/monitors.svg",
+      "icon": "🖥️",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "cat_seed_keyboards",
+      "slug": "keyboards",
+      "name": {
+        "en": "Keyboards",
+        "km": "ក្តារចុច"
+      },
+      "description": {
+        "en": ""
+      },
+      "image": "/category-icons/keyboards.svg",
+      "icon": "⌨️",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "cat_seed_mouse",
+      "slug": "mouse",
+      "name": {
+        "en": "Mouse",
+        "km": "ម៉ៅស៍"
+      },
+      "description": {
+        "en": ""
+      },
+      "image": "/category-icons/mouse.svg",
+      "icon": "🖱️",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "cat_seed_headphones",
+      "slug": "headphones",
+      "name": {
+        "en": "Headphones",
+        "km": "កាសស្តាប់"
+      },
+      "description": {
+        "en": ""
+      },
+      "image": "/category-icons/headphones.svg",
+      "icon": "🎧",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "cat_seed_speakers",
+      "slug": "speakers",
+      "name": {
+        "en": "Speakers",
+        "km": "ឧបករណ៍បំពង្រីកសំឡេង"
+      },
+      "description": {
+        "en": ""
+      },
+      "image": "/category-icons/speakers.svg",
+      "icon": "🔊",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "cat_seed_pc-components",
+      "slug": "pc-components",
+      "name": {
+        "en": "PC Components",
+        "km": "គ្រឿងបន្លាស់កុំព្យូទ័រ"
+      },
+      "description": {
+        "en": ""
+      },
+      "image": "/category-icons/pc-components.svg",
+      "icon": "🧩",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "cat_seed_phone-accessories",
+      "slug": "phone-accessories",
+      "name": {
+        "en": "Phone Accessories",
+        "km": "គ្រឿងបន្លាស់ទូរស័ព្ទ"
+      },
+      "description": {
+        "en": ""
+      },
+      "image": "/category-icons/phone-accessories.svg",
+      "icon": "🔌",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "cat_seed_computer-accessories",
+      "slug": "computer-accessories",
+      "name": {
+        "en": "Computer Accessories",
+        "km": "ឧបករណ៍កុំព្យូទ័រ"
+      },
+      "description": {
+        "en": ""
+      },
+      "image": "/category-icons/computer-accessories.svg",
+      "icon": "🎒",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "cat_seed_chargers",
+      "slug": "chargers",
+      "name": {
+        "en": "Chargers",
+        "km": "ឆ្នាំងសាក"
+      },
+      "description": {
+        "en": ""
+      },
+      "image": "/category-icons/chargers.svg",
+      "icon": "🔋",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "cat_seed_cables",
+      "slug": "cables",
+      "name": {
+        "en": "Cables",
+        "km": "ខ្សែ"
+      },
+      "description": {
+        "en": ""
+      },
+      "image": "/category-icons/cables.svg",
+      "icon": "🔗",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "cat_seed_storage-devices",
+      "slug": "storage-devices",
+      "name": {
+        "en": "Storage Devices",
+        "km": "ឧបករណ៍ផ្ទុកទិន្នន័យ"
+      },
+      "description": {
+        "en": ""
+      },
+      "image": "/category-icons/storage-devices.svg",
+      "icon": "💾",
+      "createdAt": "2026-11-29T00:00:00.000Z",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    }
+  ]
+}

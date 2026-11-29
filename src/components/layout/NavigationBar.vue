@@ -6,7 +6,7 @@ import { useI18n } from '@/composables/useI18n'
 import { iconFor } from '@/utils/icons'
 const cs = useCategoryStore(), { t, loc } = useI18n()
 const before = [{ to: '/', k: 'nav.home' }, { to: '/shop', k: 'nav.shop' }]
-const after = [{ to: '/shop?discount=1', k: 'nav.deals' }, { to: '/shop?new=1&sort=newest', k: 'nav.new' }, { to: '/about', k: 'nav.about' }, { to: '/contact', k: 'nav.contact' }]
+const after = [{ to: '/shop?discount=1', k: 'nav.deals' }, { to: '/shop?sort=newest', k: 'nav.new' }, { to: '/about', k: 'nav.about' }, { to: '/contact', k: 'nav.contact' }]
 const link = 'flex h-12 items-center border-b-2 border-transparent px-3 text-sm font-medium text-slate-700 transition hover:text-blue-600'
 </script>
 <template>

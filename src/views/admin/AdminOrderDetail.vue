@@ -23,7 +23,7 @@ function apply(s) { if (os.updateStatus(order.value.id, s)) { toast.push(`Status
         <button class="btn-primary" :disabled="!next" @click="apply(next)">Update</button>
         <button v-if="options.includes('cancelled')" class="btn-danger ml-auto" @click="confirm = true">Cancel order</button>
       </div>
-      <ConfirmDialog v-model="confirm" title="Cancel order" message="Cancel this demo order? Stock will be restored." confirm-text="Cancel order" @confirm="apply('cancelled')" />
+      <ConfirmDialog v-model="confirm" title="Cancel order" message="Cancel this order? Stock will be restored." confirm-text="Cancel order" @confirm="apply('cancelled')" />
     </template>
   </div>
 </template>

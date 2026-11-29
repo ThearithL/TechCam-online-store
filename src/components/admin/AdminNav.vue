@@ -1,9 +1,9 @@
 <script setup>
-import { LayoutDashboard, Package, Tags, ShoppingBag, Boxes, Settings, LogOut } from 'lucide-vue-next'
+import { LayoutDashboard, Package, Tags, BadgeCheck, Images, ShoppingBag, Boxes, Settings, LogOut } from 'lucide-vue-next'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 const auth = useAuthStore(), router = useRouter()
-const nav = [['/admin', 'Dashboard', LayoutDashboard], ['/admin/products', 'Products', Package], ['/admin/categories', 'Categories', Tags], ['/admin/orders', 'Orders', ShoppingBag], ['/admin/inventory', 'Inventory', Boxes], ['/admin/settings', 'Settings', Settings]]
+const nav = [['/admin', 'Dashboard', LayoutDashboard], ['/admin/products', 'Products', Package], ['/admin/categories', 'Categories', Tags], ['/admin/brands', 'Brands', BadgeCheck], ['/admin/banners', 'Banners', Images], ['/admin/orders', 'Orders', ShoppingBag], ['/admin/inventory', 'Inventory', Boxes], ['/admin/settings', 'Settings', Settings]]
 const logout = () => { auth.adminLogout(); router.push('/admin/login') }
 </script>
 <template>

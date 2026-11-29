@@ -11,7 +11,7 @@ import { useUi } from '@/composables/useUi'
 import { useI18n } from '@/composables/useI18n'
 const cs = useCategoryStore(), auth = useAuthStore(), ui = useUi(), route = useRoute(), { t, loc } = useI18n()
 watch(() => route.fullPath, () => { ui.mobileNav.value = false })
-const links = [{ to: '/', k: 'nav.home' }, { to: '/shop', k: 'nav.shop' }, { to: '/shop?discount=1', k: 'nav.deals' }, { to: '/shop?new=1&sort=newest', k: 'nav.new' }, { to: '/about', k: 'nav.about' }, { to: '/contact', k: 'nav.contact' }]
+const links = [{ to: '/', k: 'nav.home' }, { to: '/shop', k: 'nav.shop' }, { to: '/shop?discount=1', k: 'nav.deals' }, { to: '/shop?sort=newest', k: 'nav.new' }, { to: '/about', k: 'nav.about' }, { to: '/contact', k: 'nav.contact' }]
 const cls = 'block rounded-lg px-3 py-3 text-sm font-medium hover:bg-slate-100'
 </script>
 <template>

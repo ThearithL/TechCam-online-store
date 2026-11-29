@@ -3,11 +3,11 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
 import './styles/main.css'
-import { ensureSeed } from './utils/seed'
-import { useProductStore } from './stores/products'
-import { applyRealImages } from './utils/realImages'
+import { productService } from './services/productService'
+import { cartService } from './services/cartService'
+import { wishlistService } from './services/wishlistService'
 
-ensureSeed()
-const pinia = createPinia()
-createApp(App).use(pinia).use(router).mount('#app')
-applyRealImages(useProductStore(pinia))
+// When a product is deleted, drop it from every saved cart/wishlist as well.
+productService.subscribe(() => { cartService.prune(); wishlistService.prune() })
+
+createApp(App).use(createPinia()).use(router).mount('#app')

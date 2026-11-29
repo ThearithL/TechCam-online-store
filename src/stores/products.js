@@ -1,34 +1,26 @@
 import { defineStore } from 'pinia'
-import { ref, computed, watch } from 'vue'
-import { load, save } from '@/utils/storage'
-import { discountPct } from '@/utils/pricing'
+import { ref, computed } from 'vue'
+import { productService } from '@/services/productService'
 
+// Reactive mirror of the product records in localStorage. Every change goes through productService
+// (which writes localStorage), and the service notifies this store, so all pages update without a refresh.
 export const useProductStore = defineStore('products', () => {
-  const products = ref(load('products', []))
-  const recent = ref(load('recent', []))
-  watch(products, (v) => save('products', v), { deep: true })
-  watch(recent, (v) => save('recent', v), { deep: true })
+  const products = ref(productService.all())
+  const recent = ref(productService.recent())
+  productService.subscribe(() => { products.value = productService.all(); recent.value = productService.recent() })
 
-  const byId = (id) => products.value.find((p) => p.id === Number(id))
-  const brands = computed(() => [...new Set(products.value.map((p) => p.brand))].sort())
-
-  function add(data) {
-    const id = Math.max(0, ...products.value.map((p) => p.id)) + 1
-    const p = { sold: 0, rating: 4.5, reviewCount: 0, featured: false, bestSelling: false, newArrival: true, lowStockThreshold: 5, warranty: '1 Year Official Warranty', specifications: {}, colors: [{ name: 'Black', hex: '#111827' }], ...data, id, createdAt: new Date().toISOString() }
-    p.discount = discountPct(p.price, p.originalPrice)
-    products.value.push(p)
-    return p
+  const byId = (idOrSlug) => products.value.find((p) => p.id === idOrSlug || p.slug === idOrSlug) || null
+  const featured = computed(() => products.value.filter((p) => p.featured))
+  const latest = computed(() => [...products.value].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)))
+  const bestSelling = computed(() => products.value.filter((p) => p.sold > 0).sort((a, b) => b.sold - a.sold))
+  const lowStock = computed(() => products.value.filter((p) => p.stock > 0 && p.stock <= p.lowStockThreshold))
+  const outOfStock = computed(() => products.value.filter((p) => p.stock < 1))
+  return {
+    products, recent, byId, featured, latest, bestSelling, lowStock, outOfStock,
+    add: (d) => productService.create(d),
+    update: (id, patch) => productService.update(id, patch),
+    remove: (id) => productService.remove(id),
+    setStock: (id, n) => productService.setStock(id, n),
+    pushRecent: (id) => productService.pushRecent(id)
   }
-  function update(id, patch) {
-    const i = products.value.findIndex((p) => p.id === id)
-    if (i < 0) return
-    const p = { ...products.value[i], ...patch }
-    p.discount = discountPct(p.price, p.originalPrice)
-    products.value[i] = p
-  }
-  const remove = (id) => { products.value = products.value.filter((p) => p.id !== id); recent.value = recent.value.filter((x) => x !== id) }
-  function sell(id, qty) { const p = byId(id); if (p) { p.stock = Math.max(0, p.stock - qty); p.sold += qty } }
-  function restock(id, qty) { const p = byId(id); if (p) { p.stock += qty; p.sold = Math.max(0, p.sold - qty) } }
-  const pushRecent = (id) => { recent.value = [id, ...recent.value.filter((x) => x !== id)].slice(0, 8) }
-  return { products, recent, byId, brands, add, update, remove, sell, restock, pushRecent }
 })

@@ -1,15 +1,14 @@
 <script setup>
 import { Target, Eye, Lightbulb, ShieldCheck, Users, Zap } from 'lucide-vue-next'
 import WhyChoose from '@/components/home/WhyChoose.vue'
-import { heroImage } from '@/utils/images'
 import { useI18n } from '@/composables/useI18n'
-const { t } = useI18n(), img = heroImage('laptop', '#2563EB')
+const { t } = useI18n()
 const values = [[Lightbulb, 'innovation'], [ShieldCheck, 'reliability'], [Users, 'customer'], [Zap, 'speed']]
 </script>
 <template>
   <div>
     <section class="bg-gradient-to-br from-navy-900 to-blue-700 py-14 text-white md:py-20">
-      <div class="container-x grid items-center gap-8 md:grid-cols-2"><div><h1 class="text-3xl font-bold md:text-5xl">{{ t('about.title') }}</h1><p class="mt-4 max-w-lg text-blue-100">{{ t('about.intro') }}</p></div><img :src="img" alt="" class="mx-auto w-56 rounded-3xl md:w-80" /></div>
+      <div class="container-x"><div><h1 class="text-3xl font-bold md:text-5xl">{{ t('about.title') }}</h1><p class="mt-4 max-w-lg text-blue-100">{{ t('about.intro') }}</p></div></div>
     </section>
     <section class="container-x grid gap-4 py-12 md:grid-cols-2">
       <div class="card p-6"><Target class="mb-3 h-8 w-8 text-blue-600" /><h2 class="text-xl font-bold">{{ t('about.mission') }}</h2><p class="mt-2 text-slate-600">{{ t('about.mission.text') }}</p></div>

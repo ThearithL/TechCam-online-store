@@ -5,6 +5,7 @@ import EmptyState from '@/components/common/EmptyState.vue'
 import ConfirmDialog from '@/components/common/ConfirmDialog.vue'
 import ProductPrice from '@/components/product/ProductPrice.vue'
 import StockBadge from '@/components/product/StockBadge.vue'
+import SafeImage from '@/components/common/SafeImage.vue'
 import Breadcrumb from '@/components/common/Breadcrumb.vue'
 import { useWishlistStore } from '@/stores/wishlist'
 import { useShopActions } from '@/composables/useShopActions'
@@ -18,7 +19,7 @@ const wl = useWishlistStore(), { moveToCart } = useShopActions(), { t } = useI18
     <EmptyState v-if="!wl.count" :icon="Heart" :title="t('emptyWishlist')" :text="t('emptyWishlist.sub')"><RouterLink to="/shop" class="btn-primary">{{ t('shopNow') }}</RouterLink></EmptyState>
     <div v-else class="grid gap-3 md:grid-cols-2">
       <div v-for="p in wl.products" :key="p.id" class="card flex gap-3 p-3 sm:gap-4 sm:p-4">
-        <RouterLink :to="`/product/${p.id}`" class="h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-slate-50"><img :src="p.images[0]" :alt="p.name" class="h-full w-full object-cover" /></RouterLink>
+        <RouterLink :to="`/product/${p.id}`" class="h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-slate-50"><SafeImage :src="p.images[0]" :alt="p.name" class="h-full w-full object-cover" /></RouterLink>
         <div class="flex min-w-0 flex-1 flex-col gap-1">
           <RouterLink :to="`/product/${p.id}`" class="line-clamp-2 text-sm font-semibold hover:text-blue-600">{{ p.name }}</RouterLink>
           <ProductPrice :product="p" /><div><StockBadge :product="p" /></div>

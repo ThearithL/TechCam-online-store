@@ -15,9 +15,6 @@ const routes = [
   { path: '/order-success/:orderId', component: V('checkout/OrderSuccessView'), meta: { ...customer, auth: true, title: 'Order placed' } },
   { path: '/login', component: V('auth/LoginView'), meta: { layout: 'auth', guest: true, title: 'Login' } },
   { path: '/register', component: V('auth/RegisterView'), meta: { layout: 'auth', guest: true, title: 'Register' } },
-  { path: '/forgot-password', component: V('auth/ForgotPasswordView'), meta: { layout: 'auth', guest: true, title: 'Forgot password' } },
-  // No guest flag: the email link signs the user in temporarily, so it must not be redirected away
-  { path: '/reset-password', component: V('auth/ResetPasswordView'), meta: { layout: 'auth', title: 'Reset password' } },
   { path: '/account', component: V('account/AccountView'), meta: { ...customer, auth: true, tab: 'profile', title: 'My Profile' } },
   { path: '/account/settings', component: V('account/AccountView'), meta: { ...customer, auth: true, tab: 'settings', title: 'Account Settings' } },
   { path: '/orders', component: V('orders/OrdersView'), meta: { ...customer, auth: true, title: 'My Orders' } },
@@ -28,6 +25,8 @@ const routes = [
   { path: '/admin/login', component: V('admin/AdminLoginView'), meta: { layout: 'auth', title: 'Admin login' } },
   { path: '/admin', component: V('admin/AdminDashboard'), meta: { layout: 'admin', admin: true, title: 'Dashboard' } },
   { path: '/admin/products', component: V('admin/AdminProducts'), meta: { layout: 'admin', admin: true, title: 'Products' } },
+  { path: '/admin/brands', component: V('admin/AdminBrands'), meta: { layout: 'admin', admin: true, title: 'Brands' } },
+  { path: '/admin/banners', component: V('admin/AdminBanners'), meta: { layout: 'admin', admin: true, title: 'Banners' } },
   { path: '/admin/categories', component: V('admin/AdminCategories'), meta: { layout: 'admin', admin: true, title: 'Categories' } },
   { path: '/admin/orders', component: V('admin/AdminOrders'), meta: { layout: 'admin', admin: true, title: 'Orders' } },
   { path: '/admin/orders/:id', component: V('admin/AdminOrderDetail'), meta: { layout: 'admin', admin: true, title: 'Order details' } },

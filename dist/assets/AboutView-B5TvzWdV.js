@@ -1,0 +1,16 @@
+import{_ as h}from"./WhyChoose-SYou3LJY.js";import{c as l,u as m,h as p,a as i,b as t,t as e,d as s,e as a,F as x,r as b,w as u,f as g,o as n,g as y,i as f,j as v}from"./index-CmtHNrxF.js";import{E as k}from"./eye-CKsmB1Um.js";import{S as w}from"./truck-DSu9muSU.js";import{U as I}from"./users-ByMdBOsp.js";/**
+ * @license lucide-vue-next v0.441.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const L=l("LightbulbIcon",[["path",{d:"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5",key:"1gvzjb"}],["path",{d:"M9 18h6",key:"x1upvd"}],["path",{d:"M10 22h4",key:"ceow96"}]]);/**
+ * @license lucide-vue-next v0.441.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const B=l("TargetIcon",[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["circle",{cx:"12",cy:"12",r:"6",key:"1vlfrh"}],["circle",{cx:"12",cy:"12",r:"2",key:"1c9p78"}]]);/**
+ * @license lucide-vue-next v0.441.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const C=l("ZapIcon",[["path",{d:"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",key:"1xq2db"}]]),A={class:"bg-gradient-to-br from-navy-900 to-blue-700 py-14 text-white md:py-20"},E={class:"container-x grid items-center gap-8 md:grid-cols-2"},M={class:"text-3xl font-bold md:text-5xl"},N={class:"mt-4 max-w-lg text-blue-100"},V=["src"],S={class:"container-x grid gap-4 py-12 md:grid-cols-2"},T={class:"card p-6"},j={class:"text-xl font-bold"},z={class:"mt-2 text-slate-600"},D={class:"card p-6"},F={class:"text-xl font-bold"},R={class:"mt-2 text-slate-600"},U={class:"container-x pb-12"},Z={class:"mb-5 text-2xl font-bold"},q={class:"grid grid-cols-2 gap-4 lg:grid-cols-4"},$={class:"font-bold"},G={class:"mt-1 text-sm text-slate-500"},H={class:"container-x pb-12"},J={class:"mb-5 text-2xl font-bold"},K={class:"container-x pb-4 text-center"},ot={__name:"AboutView",setup(O){const{t:o}=m(),r=p("laptop","#2563EB"),d=[[L,"innovation"],[w,"reliability"],[I,"customer"],[C,"speed"]];return(P,Q)=>{const _=g("RouterLink");return n(),i("div",null,[t("section",A,[t("div",E,[t("div",null,[t("h1",M,e(s(o)("about.title")),1),t("p",N,e(s(o)("about.intro")),1)]),t("img",{src:s(r),alt:"",class:"mx-auto w-56 rounded-3xl md:w-80"},null,8,V)])]),t("section",S,[t("div",T,[a(s(B),{class:"mb-3 h-8 w-8 text-blue-600"}),t("h2",j,e(s(o)("about.mission")),1),t("p",z,e(s(o)("about.mission.text")),1)]),t("div",D,[a(s(k),{class:"mb-3 h-8 w-8 text-cyan-500"}),t("h2",F,e(s(o)("about.vision")),1),t("p",R,e(s(o)("about.vision.text")),1)])]),t("section",U,[t("h2",Z,e(s(o)("about.values")),1),t("div",q,[(n(),i(x,null,b(d,c=>t("div",{key:c[1],class:"card p-5"},[(n(),y(f(c[0]),{class:"mb-2 h-6 w-6 text-blue-600"})),t("h3",$,e(s(o)("val."+c[1])),1),t("p",G,e(s(o)("val."+c[1]+".d")),1)])),64))])]),t("section",H,[t("h2",J,e(s(o)("whyChoose")),1),a(h)]),t("section",K,[a(_,{to:"/shop",class:"btn-primary btn-lg"},{default:u(()=>[v(e(s(o)("shopNow")),1)]),_:1})])])}}};export{ot as default};

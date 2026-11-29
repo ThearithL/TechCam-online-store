@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useProductStore } from './products'
 import { useOrderStore } from './orders'
 import { useAuthStore } from './auth'
-import { resetDemo } from '@/utils/seed'
+import { clearAll } from '@/utils/storage'
 
 // Dashboard aggregates are computed live from the other stores.
 export const useAdminStore = defineStore('admin', () => {
@@ -15,7 +15,7 @@ export const useAdminStore = defineStore('admin', () => {
     customers: auth.users.filter((u) => u.role === 'customer').length,
     revenue: valid.value.reduce((a, o) => a + o.total, 0)
   }))
-  const popular = computed(() => [...ps.products].sort((a, b) => b.sold - a.sold).slice(0, 5))
+  const popular = computed(() => ps.bestSelling.slice(0, 5))
   const recentOrders = computed(() => [...os.orders].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 5))
   function series(days) {
     const out = []
@@ -27,8 +27,7 @@ export const useAdminStore = defineStore('admin', () => {
     }
     return out
   }
-  const lowStock = computed(() => ps.products.filter((p) => p.stock > 0 && p.stock <= p.lowStockThreshold))
-  const outOfStock = computed(() => ps.products.filter((p) => p.stock < 1))
-  function reset() { resetDemo(); window.location.href = '/' }
-  return { stats, popular, recentOrders, series, lowStock, outOfStock, reset }
+  // Wipes every TechCam key (products, orders, users, settings...) and reloads an empty store.
+  function clearEverything() { clearAll(); window.location.href = '/' }
+  return { stats, popular, recentOrders, series, lowStock: computed(() => ps.lowStock), outOfStock: computed(() => ps.outOfStock), clearEverything }
 })

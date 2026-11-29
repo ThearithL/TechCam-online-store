@@ -12,6 +12,7 @@ import { useSettingsStore } from '@/stores/settings'
 import { useToast } from '@/composables/useToast'
 import { useI18n } from '@/composables/useI18n'
 import { req, isEmail, isPhone } from '@/utils/validators'
+import { unitPrice } from '@/utils/pricing'
 const router = useRouter(), cart = useCartStore(), auth = useAuthStore(), orders = useOrderStore(), st = useSettingsStore(), toast = useToast(), { t, money } = useI18n()
 const PROVINCES = ['Phnom Penh', 'Banteay Meanchey', 'Battambang', 'Kampong Cham', 'Kampong Chhnang', 'Kampong Speu', 'Kampong Thom', 'Kampot', 'Kandal', 'Kep', 'Koh Kong', 'Kratie', 'Mondulkiri', 'Oddar Meanchey', 'Pailin', 'Preah Sihanouk', 'Preah Vihear', 'Prey Veng', 'Pursat', 'Ratanakiri', 'Siem Reap', 'Stung Treng', 'Svay Rieng', 'Takeo', 'Tboung Khmum']
 const step = ref(1), method = ref('standard'), payment = ref('cod'), placing = ref(false), placed = ref(false)
@@ -21,7 +22,7 @@ const errors = reactive({})
 const rules = { name: (v) => (req(v) ? '' : 'err.required'), phone: (v) => (isPhone(v) ? '' : 'err.phone'), email: (v) => (isEmail(v) ? '' : 'err.email'), province: (v) => (req(v) ? '' : 'err.required'), district: (v) => (req(v) ? '' : 'err.required'), address: (v) => (req(v) ? '' : 'err.required') }
 const check = (k) => { errors[k] = rules[k](form[k]) }
 const msg = (k) => (errors[k] ? t(errors[k]) : '')
-const items = computed(() => cart.lines.map((l) => ({ image: l.product.images[0], name: l.product.name, color: l.color, qty: l.qty, price: l.product.price })))
+const items = computed(() => cart.lines.map((l) => ({ image: l.product.images[0], name: l.product.name, color: l.color, qty: l.qty, price: unitPrice(l.product) })))
 const totals = computed(() => cart.totals(method.value))
 const fee = (m) => (m === 'express' ? st.settings.deliveryFees.express : cart.totals('standard').subtotal - cart.totals('standard').discount >= st.settings.freeShippingThreshold ? 0 : st.settings.deliveryFees.standard)
 onMounted(() => { if (cart.checkStock()) toast.push(t('toast.cartAdjusted'), 'warning') })
@@ -38,9 +39,9 @@ function place() {
   if (!validateShipping()) { step.value = 1; return }
   if (cart.checkStock()) { toast.push(t('toast.cartAdjusted'), 'warning'); return }
   placing.value = true
-  const r = orders.create({ user: auth.user, customer: { ...form }, lines: cart.lines, method: method.value, payment: payment.value })
+  const r = orders.create({ user: auth.user, customer: { ...form }, lines: cart.lines.map((l) => ({ productId: l.productId, color: l.color, qty: l.qty })), method: method.value, payment: payment.value })
   placing.value = false
-  if (!r.ok) { toast.push(r.error === 'stock' ? t('toast.max', { n: 0 }) : t('toast.out'), 'error'); return }
+  if (!r.ok) { toast.push(r.error === 'stock' || r.error === 'missing' ? t('toast.cartAdjusted') : r.message || t('toast.out'), 'error', 6000); cart.checkStock(); return }
   placed.value = true
   cart.clear()
   router.replace(`/order-success/${r.order.id}`)
