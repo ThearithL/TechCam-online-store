@@ -1,4 +1,4 @@
-# TechCam data pack (no tools)
+# TechCam data pack
 
 ## Contents
 - `public/category-icons/` 15 category icon images (SVG)
