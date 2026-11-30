@@ -28,7 +28,7 @@ const { t, date, money } = useI18n(), ps = useProductStore()
     </div>
     <div class="card divide-y divide-slate-100">
       <div v-for="(i, k) in order.items" :key="k" class="flex items-center gap-3 p-3 sm:p-4">
-        <SafeImage :src="ps.byId(i.productId)?.images[0]" :alt="i.name" class="h-16 w-16 rounded-lg bg-slate-50 object-cover" />
+        <SafeImage :src="ps.byId(i.productId)?.images[0]" :alt="i.name" class="h-16 w-16 rounded-lg bg-slate-50 object-contain" />
         <div class="min-w-0 flex-1"><RouterLink :to="`/product/${i.productId}`" class="line-clamp-2 text-sm font-semibold hover:text-blue-600">{{ i.name }}</RouterLink><p class="text-xs text-slate-500">{{ i.color ? i.color + ' × ' : '× ' }}{{ i.qty }}</p></div>
         <p class="text-sm font-bold tabular-nums">{{ money(i.unitPrice * i.qty) }}</p>
       </div>

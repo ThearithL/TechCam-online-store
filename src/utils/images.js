@@ -1,5 +1,5 @@
 // Locally generated SVG product illustrations (no network, never broken).
-// Replace with real photos by putting files in public/products/ and editing a product's images in Admin.
+// Replace with real photos by adding photos to public/catalog/photos/ and listing them in public/catalog/products.csv.
 const KIND = { laptops: 'laptop', desktops: 'desktop', smartphones: 'phone', tablets: 'tablet', monitors: 'monitor', keyboards: 'keyboard', mouse: 'mouse', headphones: 'headphones', speakers: 'speaker', 'pc-components': 'chip', 'phone-accessories': 'case', 'computer-accessories': 'hub', chargers: 'charger', cables: 'cable', storage: 'drive' }
 const ACC = ['#2563EB', '#06B6D4', '#7C3AED', '#F59E0B', '#16A34A', '#DC2626']
 const keys = () => { let s = ''; for (let r = 0; r < 4; r++) for (let c = 0; c < 12; c++) s += `<rect x="${47 + c * 18.5}" y="${115 + r * 19}" width="15" height="14" rx="3" fill="#475569"/>`; return s }

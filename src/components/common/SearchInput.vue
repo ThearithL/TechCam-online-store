@@ -25,7 +25,7 @@ const out = (e) => { if (!e.currentTarget.contains(e.relatedTarget)) focused.val
     </form>
     <div v-if="focused && q.trim()" class="absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-overlay">
       <RouterLink v-for="p in sugg" :key="p.id" :to="`/product/${p.id}`" class="flex items-center gap-3 px-3 py-2 hover:bg-slate-50" @click="focused = false; q = ''">
-        <SafeImage :src="p.images[0]" :alt="p.name" class="h-10 w-10 rounded-md bg-slate-50 object-cover" />
+        <SafeImage :src="p.images[0]" :alt="p.name" class="h-10 w-10 rounded-md bg-slate-50 object-contain" />
         <span class="min-w-0 flex-1 truncate text-sm">{{ p.name }}</span>
         <span class="text-sm font-semibold">{{ money(unitPrice(p)) }}</span>
       </RouterLink>

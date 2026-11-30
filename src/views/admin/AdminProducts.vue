@@ -53,7 +53,7 @@ const loading = ref(false)
 async function loadCatalog() {
   loading.value = true
   try {
-    const r = await loadBundledCatalog(fileToDataUrl, PRESETS)
+    const r = await loadBundledCatalog()
     toast.push(r.stopped ? `Loaded ${r.added} products, then stopped: ${r.stopped}` : `Loaded ${r.added} products`, r.stopped ? 'error' : 'success', 7000)
     if (!r.stopped) imp.open = false
   } catch (e) { toast.push(e.message, 'error', 7000) }
@@ -106,11 +106,11 @@ const stockBadge = (p) => (p.stock < 1 ? ['bg-red-100 text-red-700', 'Out of Sto
       <button class="btn-secondary ml-auto" @click="openImport"><Upload class="h-4 w-4" />Import</button>
       <button class="btn-primary" :disabled="!setup" @click="openAdd"><Plus class="h-4 w-4" />Add Product</button>
     </div>
-    <EmptyState v-if="!ps.products.length" :icon="Package" title="No products yet" text="Products you add here appear instantly on the homepage and shop." compact><button class="btn-primary" :disabled="loading" @click="loadCatalog">{{ loading ? 'Loading catalog…' : 'Load the included catalog (50 products)' }}</button></EmptyState>
+    <EmptyState v-if="!ps.products.length" :icon="Package" title="No products yet" text="Products you add here appear instantly on the homepage and shop." compact><button class="btn-primary" :disabled="loading" @click="loadCatalog">{{ loading ? 'Loading catalog…' : 'Load the included catalog (200 products)' }}</button></EmptyState>
     <div v-else class="card overflow-x-auto"><table class="table-x"><thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
       <tbody>
         <tr v-for="p in list" :key="p.id">
-          <td><SafeImage :src="p.images[0]" :alt="p.name" class="h-12 w-12 rounded-lg bg-slate-50 object-cover" /></td>
+          <td><SafeImage :src="p.images[0]" :alt="p.name" class="h-12 w-12 rounded-lg bg-slate-50 object-contain" /></td>
           <td class="min-w-[200px] font-medium">{{ p.name }}<span v-if="p.featured" class="badge ml-2 bg-blue-50 text-blue-700">Featured</span><div class="text-xs text-slate-500">{{ bs.nameOf(p.brandId) }} · {{ p.sku }}</div></td>
           <td>{{ cs.byId(p.categoryId)?.name.en }}</td>
           <td class="tabular-nums">{{ money(unitPrice(p)) }}<div v-if="hasDiscount(p)" class="text-xs text-slate-400 line-through">{{ money(p.price) }}</div></td><td>{{ p.stock }}</td>
@@ -142,7 +142,7 @@ const stockBadge = (p) => (p.stock < 1 ? ['bg-red-100 text-red-700', 'Out of Sto
     <Modal v-model="imp.open" title="Import products" size="lg">
       <div class="space-y-4 text-sm">
         <p class="text-slate-600">Choose a <b>CSV or JSON</b> file. Columns: name, category, brand, price, discountPrice, stock, sku, description, warranty, featured, images (file names separated by <code>|</code>), specifications (<code>Label: Value|Label: Value</code>), colors. Missing categories and brands are created automatically.</p>
-        <button class="btn-primary btn-sm" :disabled="loading" @click="loadCatalog">{{ loading ? 'Loading…' : 'Load the included catalog (50 products)' }}</button> <button class="btn-ghost btn-sm" @click="downloadTemplate"><Download class="h-4 w-4" />Download CSV template</button>
+        <button class="btn-primary btn-sm" :disabled="loading" @click="loadCatalog">{{ loading ? 'Loading…' : 'Load the included catalog (200 products)' }}</button> <button class="btn-ghost btn-sm" @click="downloadTemplate"><Download class="h-4 w-4" />Download CSV template</button>
         <div class="grid gap-3 sm:grid-cols-2">
           <label class="btn-secondary cursor-pointer justify-center">1. Choose data file<input type="file" accept=".csv,.json,text/csv,application/json" class="sr-only" @change="onData" /></label>
           <label class="btn-secondary cursor-pointer justify-center">2. Choose images (optional)<input type="file" accept="image/*" multiple class="sr-only" @change="onImgs" /></label>

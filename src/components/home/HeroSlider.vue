@@ -33,7 +33,7 @@ const end = (e) => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d)
               <SmartLink :to="s.link" :tabindex="i === cur ? 0 : -1" class="btn bg-white text-blue-700 hover:bg-blue-50">{{ s.buttonText || t('shopNow') }}</SmartLink>
             </div>
           </div>
-          <SafeImage v-if="s.image" :src="s.image" :alt="s.title" class="mx-auto h-40 w-40 rounded-3xl bg-white object-cover shadow-overlay md:h-72 md:w-72 lg:h-96 lg:w-96" />
+          <SafeImage v-if="s.image" :src="s.image" :alt="s.title" class="mx-auto h-40 w-40 rounded-3xl bg-white object-contain p-3 shadow-overlay md:h-72 md:w-72 lg:h-96 lg:w-96" />
         </div>
       </div>
       <template v-if="bs.activeHero.length > 1">

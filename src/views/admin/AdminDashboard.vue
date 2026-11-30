@@ -23,7 +23,7 @@ const cards = computed(() => [['Total Products', admin.stats.products, Package],
       </section>
       <section class="card p-4"><h2 class="mb-3 font-bold">Popular products</h2>
         <p v-if="!admin.popular.length" class="py-6 text-center text-sm text-slate-500">No sales yet.</p>
-        <ul v-else class="space-y-3"><li v-for="p in admin.popular" :key="p.id" class="flex items-center gap-3"><SafeImage :src="p.images[0]" :alt="p.name" class="h-10 w-10 rounded-md bg-slate-50 object-cover" /><span class="min-w-0 flex-1 truncate text-sm">{{ p.name }}</span><span class="text-xs text-slate-500">{{ p.sold }} sold</span></li></ul>
+        <ul v-else class="space-y-3"><li v-for="p in admin.popular" :key="p.id" class="flex items-center gap-3"><SafeImage :src="p.images[0]" :alt="p.name" class="h-10 w-10 rounded-md bg-slate-50 object-contain" /><span class="min-w-0 flex-1 truncate text-sm">{{ p.name }}</span><span class="text-xs text-slate-500">{{ p.sold }} sold</span></li></ul>
       </section>
     </div>
     <section class="card overflow-hidden"><h2 class="p-4 font-bold">Recent orders</h2>

@@ -15,9 +15,11 @@ import { useCategoryStore } from '@/stores/categories'
 import { useWishlistStore } from '@/stores/wishlist'
 import { useShopActions } from '@/composables/useShopActions'
 import { useI18n } from '@/composables/useI18n'
+import { useSettingsStore } from '@/stores/settings'
 import { useBrandStore } from '@/stores/brands'
 import { unitPrice } from '@/utils/pricing'
 const route = useRoute(), router = useRouter(), ps = useProductStore(), cs = useCategoryStore(), wl = useWishlistStore(), bs = useBrandStore()
+const settings = useSettingsStore()
 const { t, loc, money } = useI18n(), { addToCart, toggleWishlist } = useShopActions()
 const product = computed(() => ps.byId(route.params.id))
 const color = ref(''), qty = ref(1), tab = ref('description')
@@ -62,7 +64,7 @@ function buyNow() { const r = addToCart(product.value, color.value, qty.value); 
         </div>
         <div class="grid gap-2 rounded-xl bg-slate-100 p-3 text-sm sm:grid-cols-2">
           <p v-if="product.warranty" class="flex items-center gap-2"><ShieldCheck class="h-5 w-5 text-blue-600" />{{ product.warranty }}</p>
-          <p class="flex items-center gap-2"><Truck class="h-5 w-5 text-blue-600" />{{ t('trust.ship') }}</p>
+          <p v-if="settings.settings.freeShippingThreshold > 0" class="flex items-center gap-2"><Truck class="h-5 w-5 text-blue-600" />{{ t('trust.ship', { n: money(settings.settings.freeShippingThreshold) }) }}</p>
         </div>
       </div>
     </div>

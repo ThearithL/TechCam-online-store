@@ -97,17 +97,11 @@ async function fetchImageFile(url, name) {
     return new File([await r.blob()], name, { type: r.headers.get('content-type') })
   } catch { return null }
 }
-export async function loadBundledCatalog(fileToDataUrl, presets) {
+export async function loadBundledCatalog() {
   const res = await fetch('/catalog/products.csv')
   if (!res.ok) throw new Error('catalog/products.csv was not found in the project')
   const rows = parseFile(await res.text(), 'products.csv')
-  const names = [...new Set(rows.flatMap((r) => list(r.images)))]
-  const files = {}
-  for (const n of names) { const f = await fetchImageFile('/catalog/photos/' + n, n); if (f) files[n] = f }
-  const plan = buildPlan(rows, new Set(Object.keys(files)))
-  const cache = {}
-  const out = await runImport(plan, async (n) => { if (!files[n]) return null; if (!(n in cache)) { try { cache[n] = await fileToDataUrl(files[n], presets.product) } catch { cache[n] = null } } return cache[n] })
-  if (out.stopped) return { ...out, logos: 0 }
-  const logos = 0
-  return { ...out, logos }
+  const names = new Set(rows.flatMap((r) => list(r.images)))
+  // Photos are saved as file paths (not Base64), so all products fit in localStorage.
+  return runImport(buildPlan(rows, names), async (n) => (n.startsWith('/') ? n : '/catalog/photos/' + n))
 }

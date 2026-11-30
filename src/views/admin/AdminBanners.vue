@@ -41,7 +41,7 @@ function remove() { const r = bs.remove(del.value.id); toast.push(r.ok ? 'Banner
     <div v-else class="card overflow-x-auto"><table class="table-x"><thead><tr><th>Order</th><th>Image</th><th>Title</th><th>Link</th><th>Active</th><th class="text-right">Actions</th></tr></thead>
       <tbody><tr v-for="(b, i) in list" :key="b.id">
         <td class="whitespace-nowrap"><button class="icon-btn !h-8 !w-8" :disabled="i === 0" :aria-label="`Move ${b.title} up`" @click="move(b, -1)"><ArrowUp class="h-4 w-4" /></button><button class="icon-btn !h-8 !w-8" :disabled="i === list.length - 1" :aria-label="`Move ${b.title} down`" @click="move(b, 1)"><ArrowDown class="h-4 w-4" /></button></td>
-        <td><div :class="['h-12 w-16 overflow-hidden rounded-lg bg-gradient-to-br', THEME_CLASS[b.theme]]"><SafeImage v-if="b.image" :src="b.image" :alt="b.title" class="h-full w-full object-cover" /></div></td>
+        <td><div :class="['h-12 w-16 overflow-hidden rounded-lg bg-gradient-to-br', THEME_CLASS[b.theme]]"><SafeImage v-if="b.image" :src="b.image" :alt="b.title" class="h-full w-full bg-white object-contain" /></div></td>
         <td class="min-w-[180px] font-medium">{{ b.title }}<div v-if="b.subtitle" class="line-clamp-1 text-xs text-slate-500">{{ b.subtitle }}</div></td>
         <td class="max-w-[200px] truncate text-xs text-slate-500">{{ b.link || '—' }}</td>
         <td><label class="inline-flex cursor-pointer items-center gap-2 text-xs"><input type="checkbox" class="h-4 w-4" :checked="b.active" :aria-label="`${b.title} enabled`" @change="toggle(b)" />{{ b.active ? 'On' : 'Off' }}</label></td>
