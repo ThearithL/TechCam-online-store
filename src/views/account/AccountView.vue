@@ -10,8 +10,8 @@ import { useI18n } from '@/composables/useI18n'
 import { isEmail, isPhone, req } from '@/utils/validators'
 const auth = useAuthStore(), st = useSettingsStore(), route = useRoute(), router = useRouter(), toast = useToast(), { t } = useI18n()
 const tab = computed(() => route.meta.tab)
-const u = auth.user
-const f = reactive({ name: u.name, email: u.email, phone: u.phone, province: u.address?.province || '', district: u.address?.district || '', line: u.address?.line || '' })
+const u = computed(() => auth.user || {}) // reactive: the sidebar updates after saving and never reads a missing user
+const f = reactive({ name: u.value.name || '', email: u.value.email || '', phone: u.value.phone || '', province: u.value.address?.province || '', district: u.value.address?.district || '', line: u.value.address?.line || '' })
 const e = reactive({}), pw = reactive({ old: '', next: '', confirm: '' }), pe = reactive({})
 const nav = [['/account', 'myProfile', UserRound], ['/orders', 'myOrders', ShoppingBag], ['/wishlist', 'wishlist', Heart], ['/account/settings', 'settings', Settings]]
 function save() {
@@ -32,8 +32,9 @@ function changePw() {
   if (!r.ok) { pe.old = t(r.error); return }
   pw.old = pw.next = pw.confirm = ''; toast.push(t('toast.saved'))
 }
-const logout = () => { auth.logout(); router.push('/') }
-const initials = computed(() => u.name.split(' ').map((s) => s[0]).slice(0, 2).join('').toUpperCase())
+// Leave the page first, then end the session, so the guards do not send the user to the login page.
+const logout = async () => { await router.push('/'); auth.logout() }
+const initials = computed(() => String(u.value.name || '').split(' ').filter(Boolean).map((s) => s[0]).slice(0, 2).join('').toUpperCase())
 </script>
 <template>
   <div class="container-x py-6">

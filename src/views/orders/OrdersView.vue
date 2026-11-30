@@ -11,7 +11,7 @@ import SafeImage from '@/components/common/SafeImage.vue'
 import { useProductStore } from '@/stores/products'
 import { useI18n } from '@/composables/useI18n'
 const ps = useProductStore(), os = useOrderStore(), auth = useAuthStore(), { t, date, money } = useI18n(), status = ref('')
-const list = computed(() => os.byUser(auth.user.id).filter((o) => !status.value || o.status === status.value))
+const list = computed(() => os.byUser(auth.user?.id).filter((o) => !status.value || o.status === status.value))
 const options = computed(() => [{ value: '', label: t('all') }, ...STATUSES.map((s) => ({ value: s, label: t('status.' + s) }))])
 </script>
 <template>

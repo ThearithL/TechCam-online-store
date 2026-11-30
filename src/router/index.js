@@ -37,6 +37,9 @@ const routes = [
   { path: '/admin/inventory', component: V('admin/AdminInventory'), meta: { ...admin, title: 'Inventory' } },
   { path: '/admin/settings', component: V('admin/AdminSettings'), meta: { ...admin, title: 'Settings' } },
 
+  // Unknown /admin/... URLs go to the dashboard route, so the guard still applies
+  { path: '/admin/:pathMatch(.*)*', redirect: '/admin' },
+
   // Catch-all must stay LAST
   { path: '/:pathMatch(.*)*', component: V('misc/NotFoundView'), meta: { ...customer, title: 'Not found' } }
 ]
@@ -49,10 +52,16 @@ const router = createRouter({
 
 router.beforeEach((to) => {
   const auth = useAuthStore()
-  // Admin pages: send to admin login and remember where they were going
-  if (to.meta.admin && !auth.isAdmin) return { path: '/admin/login', query: { redirect: to.fullPath } }
-  // Already signed in as admin: skip the admin login page
-  if (to.path === '/admin/login' && auth.isAdmin) return '/admin'
+  const inAdminArea = to.path === '/admin' || to.path.startsWith('/admin/')
+  const isAdminLogin = to.path === '/admin/login'
+
+  // Only the admin may enter the admin area
+  if (((inAdminArea && !isAdminLogin) || to.meta.admin) && !auth.isAdmin) {
+    return { path: '/admin/login', query: { redirect: to.fullPath } }
+  }
+  // Admin skips the admin login page
+  if (isAdminLogin && auth.isAdmin) return '/admin'
+
   // Customer pages
   if (to.meta.auth && !auth.isLoggedIn) return { path: '/login', query: { redirect: to.fullPath } }
   if (to.meta.guest && auth.isLoggedIn) return '/account'
