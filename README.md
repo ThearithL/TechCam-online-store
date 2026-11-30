@@ -10,4 +10,4 @@
 2. Add `<script src="/seed-loader.js"></script>` in index.html BEFORE your app script.
 3. Commit and push.
 
-Note: data still lives in each visitor's localStorage. Do not commit passwords, orders or customer data.
+
