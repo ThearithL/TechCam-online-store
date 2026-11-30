@@ -4,6 +4,8 @@ import { useAuthStore } from '@/stores/auth'
 const pages = import.meta.glob('../views/**/*.vue')
 const V = (p) => pages[`../views/${p}.vue`]
 const customer = { layout: 'customer' }
+const admin = { layout: 'admin', admin: true }
+
 const routes = [
   { path: '/', component: V('home/HomeView'), meta: { ...customer, title: 'Home' } },
   { path: '/shop', component: V('shop/ShopView'), meta: { ...customer, title: 'Shop' } },
@@ -22,17 +24,19 @@ const routes = [
   { path: '/orders/:id', component: V('orders/OrderDetailView'), meta: { ...customer, auth: true, title: 'Order details' } },
   { path: '/about', component: V('about/AboutView'), meta: { ...customer, title: 'About Us' } },
   { path: '/contact', component: V('contact/ContactView'), meta: { ...customer, title: 'Contact' } },
+
   // Admin (client-side guard only - NOT real security)
   { path: '/admin/login', component: V('admin/AdminLoginView'), meta: { layout: 'auth', title: 'Admin login' } },
-  { path: '/admin', component: V('admin/AdminDashboard'), meta: { layout: 'admin', admin: true, title: 'Dashboard' } },
-  { path: '/admin/products', component: V('admin/AdminProducts'), meta: { layout: 'admin', admin: true, title: 'Products' } },
-  { path: '/admin/brands', component: V('admin/AdminBrands'), meta: { layout: 'admin', admin: true, title: 'Brands' } },
-  { path: '/admin/banners', component: V('admin/AdminBanners'), meta: { layout: 'admin', admin: true, title: 'Banners' } },
-  { path: '/admin/categories', component: V('admin/AdminCategories'), meta: { layout: 'admin', admin: true, title: 'Categories' } },
-  { path: '/admin/orders', component: V('admin/AdminOrders'), meta: { layout: 'admin', admin: true, title: 'Orders' } },
-  { path: '/admin/orders/:id', component: V('admin/AdminOrderDetail'), meta: { layout: 'admin', admin: true, title: 'Order details' } },
-  { path: '/admin/inventory', component: V('admin/AdminInventory'), meta: { layout: 'admin', admin: true, title: 'Inventory' } },
-  { path: '/admin/settings', component: V('admin/AdminSettings'), meta: { layout: 'admin', admin: true, title: 'Settings' } },
+  { path: '/admin', component: V('admin/AdminDashboard'), meta: { ...admin, title: 'Dashboard' } },
+  { path: '/admin/products', component: V('admin/AdminProducts'), meta: { ...admin, title: 'Products' } },
+  { path: '/admin/brands', component: V('admin/AdminBrands'), meta: { ...admin, title: 'Brands' } },
+  { path: '/admin/banners', component: V('admin/AdminBanners'), meta: { ...admin, title: 'Banners' } },
+  { path: '/admin/categories', component: V('admin/AdminCategories'), meta: { ...admin, title: 'Categories' } },
+  { path: '/admin/orders', component: V('admin/AdminOrders'), meta: { ...admin, title: 'Orders' } },
+  { path: '/admin/orders/:id', component: V('admin/AdminOrderDetail'), meta: { ...admin, title: 'Order details' } },
+  { path: '/admin/inventory', component: V('admin/AdminInventory'), meta: { ...admin, title: 'Inventory' } },
+  { path: '/admin/settings', component: V('admin/AdminSettings'), meta: { ...admin, title: 'Settings' } },
+
   // Catch-all must stay LAST
   { path: '/:pathMatch(.*)*', component: V('misc/NotFoundView'), meta: { ...customer, title: 'Not found' } }
 ]
@@ -45,9 +49,17 @@ const router = createRouter({
 
 router.beforeEach((to) => {
   const auth = useAuthStore()
-  if (to.meta.admin && !auth.isAdmin) return { path: '/admin/login' }
+  // Admin pages: send to admin login and remember where they were going
+  if (to.meta.admin && !auth.isAdmin) return { path: '/admin/login', query: { redirect: to.fullPath } }
+  // Already signed in as admin: skip the admin login page
+  if (to.path === '/admin/login' && auth.isAdmin) return '/admin'
+  // Customer pages
   if (to.meta.auth && !auth.isLoggedIn) return { path: '/login', query: { redirect: to.fullPath } }
   if (to.meta.guest && auth.isLoggedIn) return '/account'
 })
-router.afterEach((to) => { document.title = to.meta.title ? `${to.meta.title} | TechCam` : 'TechCam' })
+
+router.afterEach((to) => {
+  document.title = to.meta.title ? `${to.meta.title} | TechCam` : 'TechCam'
+})
+
 export default router
