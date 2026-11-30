@@ -8,7 +8,7 @@ import WhyChoose from '@/components/home/WhyChoose.vue'
 import BrandsSection from '@/components/home/BrandsSection.vue'
 import NewsletterForm from '@/components/home/NewsletterForm.vue'
 import SectionHeader from '@/components/common/SectionHeader.vue'
-import CategoryCard from '@/components/product/CategoryCard.vue'
+import { iconFor } from '@/utils/icons'
 import ProductGrid from '@/components/product/ProductGrid.vue'
 import ProductCard from '@/components/product/ProductCard.vue'
 import { useProductStore } from '@/stores/products'
@@ -19,13 +19,15 @@ import { useAuthStore } from '@/stores/auth'
 import { useSettingsStore } from '@/stores/settings'
 import { useI18n } from '@/composables/useI18n'
 import { hasDiscount, discountPct } from '@/utils/pricing'
-const ps = useProductStore(), cs = useCategoryStore(), brands = useBrandStore(), banners = useBannerStore(), auth = useAuthStore(), st = useSettingsStore(), { t, money } = useI18n()
+const ps = useProductStore(), cs = useCategoryStore(), brands = useBrandStore(), banners = useBannerStore(), auth = useAuthStore(), st = useSettingsStore(), { t, loc, money } = useI18n()
 // Every section reads the stored records; nothing is hardcoded. Empty sections are simply not rendered.
 const featured = computed(() => ps.featured.slice(0, 4))
 const best = computed(() => ps.bestSelling.slice(0, 8))
 const fresh = computed(() => ps.latest.slice(0, 4))
 const offers = computed(() => ps.products.filter(hasDiscount).sort((a, b) => discountPct(b) - discountPct(a)).slice(0, 4))
 const maxOff = computed(() => Math.max(0, ...ps.products.map(discountPct)))
+const HOME_CATS = 5 // homepage shows only the first 5 categories; "View all" opens /categories with every one
+const homeCats = computed(() => cs.categories.slice(0, HOME_CATS))
 const storeEmpty = computed(() => !ps.products.length && !cs.categories.length && !brands.brands.length && !banners.banners.length)
 const trust = [[Truck, 'trust.ship'], [RotateCcw, 'trust.return'], [ShieldCheck, 'trust.warranty'], [Headset, 'trust.support']]
 const freeFrom = computed(() => money(st.settings.freeShippingThreshold))
@@ -42,10 +44,16 @@ const trustItems = computed(() => (st.settings.freeShippingThreshold > 0 ? trust
     <section class="container-x mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
       <div v-for="x in trustItems" :key="x[1]" class="flex items-center gap-3 rounded-xl bg-white p-3 text-sm font-medium shadow-card"><component :is="x[0]" class="h-6 w-6 shrink-0 text-blue-600" />{{ trustText(x[1]) }}</div>
     </section>
-    <section v-if="cs.categories.length" class="container-x py-10 md:py-16">
+    <!-- <section v-if="cs.categories.length" class="container-x py-10 md:py-16">
       <SectionHeader :title="t('shopByCat')" to="/categories" />
-      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"><CategoryCard v-for="c in cs.categories.slice(0, 6)" :key="c.id" :category="c" compact /></div>
-    </section>
+      <ul class="card grid grid-cols-1 gap-2 p-3 sm:grid-cols-2 md:grid-cols-3 md:p-4">
+        <li v-for="c in homeCats" :key="c.id">
+          <RouterLink :to="`/shop?category=${c.id}`" class="group flex items-center gap-5 rounded-xl px-4 py-4 text-lg font-semibold transition hover:bg-blue-50 hover:text-blue-600">
+            <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-500 transition group-hover:bg-cyan-100"><component :is="iconFor(c.slug, c.name?.en)" class="h-9 w-9" stroke-width="1.75" /></span>{{ loc(c.name) }}
+          </RouterLink>
+        </li>
+      </ul>
+    </section> -->
     <section v-if="featured.length" class="container-x pb-10 md:pb-16"><SectionHeader :title="t('featured')" to="/shop" /><ProductGrid :products="featured" cols="grid-cols-2 lg:grid-cols-4" /></section>
     <section v-if="best.length" class="container-x pb-10 md:pb-16">
       <SectionHeader :title="t('bestSelling')" to="/shop?sort=best" />
