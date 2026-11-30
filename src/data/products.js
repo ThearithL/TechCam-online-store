@@ -118,13 +118,6 @@ ASUS VivoBook 15;ASUS;laptops;549;549;0;0;10;;;Type=Laptop|Model=VivoBook 15
 ASUS ZenBook 14 OLED;ASUS;laptops;899;899;0;0;10;;;Type=Laptop|Model=ZenBook 14 OLED|Display=OLED
 Baseus USB-C 8-in-1 Hub;Baseus;computer-accessories;39;39;0;0;10;;;Type=USB-C Hub|Model=USB-C 8-in-1 Hub
 Beelink SER7 Mini PC;Beelink;desktops;549;549;0;0;10;;;Type=Mini PC|Model=SER7 Mini PC
-BenQ GW2780 Monitor;BenQ;monitors;179;179;0;0;10;;;Type=Monitor|Model=GW2780 Monitor
-BenQ Mobiuz EX2710S Monitor;BenQ;monitors;349;349;0;0;10;;;Type=Monitor|Model=Mobiuz EX2710S Monitor
-Blue Yeti USB Microphone;Blue;computer-accessories;119;119;0;0;10;;;Type=Microphone|Model=Yeti USB Microphone
-Bose QuietComfort 45 Headphones;Bose;headphones;279;279;0;0;10;;;Type=Headphones|Model=QuietComfort 45 Headphones
-Bose QuietComfort Ultra Headphones;Bose;headphones;429;429;0;0;10;;;Type=Headphones|Model=QuietComfort Ultra Headphones
-Cooler Master Hyper 212 CPU Cooler;Cooler Master;pc-components;45;45;0;0;10;;;Type=CPU Cooler|Model=Hyper 212 CPU Cooler
-Cooler Master MWE 750 Bronze PSU;Cooler Master;pc-components;79;79;0;0;10;;;Type=Power Supply|Model=MWE 750 Bronze PSU
 Corsair 4000D Airflow PC Case;Corsair;pc-components;105;105;0;0;10;;;Type=PC Case|Model=4000D Airflow PC Case
 Corsair Dark Core RGB Pro Mouse;Corsair;mouse;89;89;0;0;10;;;Type=Mouse|Model=Dark Core RGB Pro Mouse|Lighting=RGB
 Corsair K70 RGB MK2 Keyboard;Corsair;keyboards;149;149;0;0;10;;;Type=Keyboard|Model=K70 RGB MK2 Keyboard|Lighting=RGB
@@ -137,8 +130,6 @@ Dell Inspiron 16 Plus;Dell;laptops;999;999;0;0;10;;;Type=Laptop|Model=Inspiron 1
 Dell Precision 3660 Tower;Dell;desktops;1499;1499;0;0;10;;;Type=Desktop PC|Model=Precision 3660 Tower
 Dell UltraSharp U2723QE Monitor;Dell;monitors;579;579;0;0;10;;;Type=Monitor|Model=UltraSharp U2723QE Monitor
 Ducky One 3 Mini Keyboard;Ducky;keyboards;119;119;0;0;10;;;Type=Keyboard|Model=One 3 Mini Keyboard|Layout=Compact
-Elgato HD60 X Capture Card;Elgato;computer-accessories;159;159;0;0;10;;;Type=Capture Card|Model=HD60 X Capture Card
-Elgato Stream Deck MK2;Elgato;computer-accessories;149;149;0;0;10;;;Type=Stream Controller|Model=Stream Deck MK2
 EVGA SuperNova 750 GT PSU;EVGA;pc-components;99;99;0;0;10;;;Type=Power Supply|Model=SuperNova 750 GT PSU
 Gigabyte AORUS 15;Gigabyte;laptops;1499;1499;0;0;10;;;Type=Gaming Laptop|Model=AORUS 15
 Gigabyte GeForce RTX 4060 Eagle;Gigabyte;pc-components;309;309;0;0;10;;;Type=Graphics Card|Model=GeForce RTX 4060 Eagle
@@ -146,8 +137,6 @@ Gigabyte M27Q Gaming Monitor;Gigabyte;monitors;289;289;0;0;10;;;Type=Gaming Moni
 Gigabyte Radeon RX 7600 Gaming OC;Gigabyte;pc-components;259;259;0;0;10;;;Type=Graphics Card|Model=Radeon RX 7600 Gaming OC
 Gigabyte RTX 4070 Super Windforce;Gigabyte;pc-components;599;599;0;0;10;;;Type=Graphics Card|Model=RTX 4070 Super Windforce
 Glorious Model O Wireless Mouse;Glorious;mouse;79;79;0;0;10;;;Type=Mouse|Model=Model O Wireless Mouse|Connectivity=Wireless
-Google Pixel 8 Pro;Google;smartphones;899;899;0;0;10;;;Type=Smartphone|Model=Pixel 8 Pro
-Google Pixel 8A;Google;smartphones;499;499;0;0;10;;;Type=Smartphone|Model=Pixel 8A
 HP EliteDesk 800 G9;HP;desktops;899;899;0;0;10;;;Type=Desktop PC|Model=EliteDesk 800 G9
 HP Envy X360 15;HP;laptops;849;849;0;0;10;;;Type=Laptop|Model=Envy X360 15
 HP ProDesk 400 G9 SFF;HP;desktops;649;649;0;0;10;;;Type=Desktop PC|Model=ProDesk 400 G9 SFF
@@ -181,7 +170,6 @@ Logitech G560 Gaming Speakers;Logitech;speakers;199;199;0;0;10;;;Type=Speakers|M
 Logitech G733 Lightspeed Headset;Logitech;headphones;149;149;0;0;10;;;Type=Gaming Headset|Model=G733 Lightspeed Headset|Connectivity=Wireless
 Logitech G915 TKL Keyboard;Logitech;keyboards;229;229;0;0;10;;;Type=Keyboard|Model=G915 TKL Keyboard|Layout=TKL (tenkeyless)
 Microsoft Surface Laptop 5;Microsoft;laptops;1099;1099;0;0;10;;;Type=Laptop|Model=Surface Laptop 5
-Motorola Edge 40;Motorola;smartphones;499;499;0;0;10;;;Type=Smartphone|Model=Edge 40
 MSI Aegis RS Gaming Desktop;MSI;desktops;1599;1599;0;0;10;;;Type=Desktop PC|Model=Aegis RS Gaming Desktop
 MSI G274QPF Gaming Monitor;MSI;monitors;249;249;0;0;10;;;Type=Gaming Monitor|Model=G274QPF Gaming Monitor
 MSI GeForce RTX 4070 Ventus 2X;MSI;pc-components;569;569;0;0;10;;;Type=Graphics Card|Model=GeForce RTX 4070 Ventus 2X
@@ -192,8 +180,6 @@ MSI Thin GF63;MSI;laptops;699;699;0;0;10;;;Type=Gaming Laptop|Model=Thin GF63
 MSI Trident AS Gaming Desktop;MSI;desktops;1299;1299;0;0;10;;;Type=Desktop PC|Model=Trident AS Gaming Desktop
 Nothing Phone 2;Nothing;smartphones;599;599;0;0;10;;;Type=Smartphone|Model=Phone 2
 NZXT Kraken 240 Liquid Cooler;NZXT;pc-components;139;139;0;0;10;;;Type=Liquid Cooler|Model=Kraken 240 Liquid Cooler
-OnePlus 11;OnePlus;smartphones;699;699;0;0;10;;;Type=Smartphone|Model=11
-OnePlus 12R;OnePlus;smartphones;499;499;0;0;10;;;Type=Smartphone|Model=12R
 OPPO Find X6 Pro;OPPO;smartphones;999;999;0;0;10;;;Type=Smartphone|Model=Find X6 Pro
 PowerColor Radeon RX 6700 XT;PowerColor;pc-components;329;329;0;0;10;;;Type=Graphics Card|Model=Radeon RX 6700 XT
 Razer Basilisk V3 Gaming Mouse;Razer;mouse;69;69;0;0;10;;;Type=Gaming Mouse|Model=Basilisk V3 Gaming Mouse
@@ -218,24 +204,11 @@ Samsung Galaxy Z Flip5;Samsung;smartphones;999;999;0;0;10;;;Type=Smartphone|Mode
 Samsung T7 Shield 1TB Portable SSD;Samsung;storage;109;109;0;0;10;;;Type=Portable SSD|Model=T7 Shield 1TB Portable SSD|Capacity=1TB
 Samsung ViewFinity S6 Monitor;Samsung;monitors;299;299;0;0;10;;;Type=Monitor|Model=ViewFinity S6 Monitor
 Sapphire Radeon RX 7800 XT;Sapphire;pc-components;499;499;0;0;10;;;Type=Graphics Card|Model=Radeon RX 7800 XT
-Seagate Barracuda 2TB HDD;Seagate;storage;55;55;0;0;10;;;Type=HDD|Model=Barracuda 2TB HDD|Capacity=2TB
-Seagate FireCuda 530 1TB SSD;Seagate;storage;129;129;0;0;10;;;Type=SSD|Model=FireCuda 530 1TB SSD|Capacity=1TB
-Sennheiser HD 450BT Headphones;Sennheiser;headphones;129;129;0;0;10;;;Type=Headphones|Model=HD 450BT Headphones
 Sony WF-1000XM5 Earbuds;Sony;headphones;299;299;0;0;10;;;Type=Earbuds|Model=WF-1000XM5 Earbuds|Connectivity=Bluetooth
-SteelSeries Aerox 3 Wireless Mouse;SteelSeries;mouse;79;79;0;0;10;;;Type=Mouse|Model=Aerox 3 Wireless Mouse|Connectivity=Wireless
-SteelSeries Apex 3 Keyboard;SteelSeries;keyboards;49;49;0;0;10;;;Type=Keyboard|Model=Apex 3 Keyboard
-SteelSeries Apex Pro Keyboard;SteelSeries;keyboards;199;199;0;0;10;;;Type=Keyboard|Model=Apex Pro Keyboard
-SteelSeries Arctis Nova 7;SteelSeries;headphones;179;179;0;0;10;;;Type=Headphones|Model=Arctis Nova 7
-SteelSeries Rival 3 Gaming Mouse;SteelSeries;mouse;29;29;0;0;10;;;Type=Gaming Mouse|Model=Rival 3 Gaming Mouse
 Thermaltake Toughpower GF1 850W;Thermaltake;pc-components;139;139;0;0;10;;;Type=Power Supply|Model=Toughpower GF1 850W|Output=850W
-TP-Link Archer AX55 WiFi Router;TP-Link;computer-accessories;99;99;0;0;10;;;Type=Router|Model=Archer AX55 WiFi Router
-TP-Link Deco X50 Mesh Router;TP-Link;computer-accessories;129;129;0;0;10;;;Type=Router|Model=Deco X50 Mesh Router|Features=Mesh WiFi
-TP-Link USB WiFi Adapter Archer T3U;TP-Link;computer-accessories;19;19;0;0;10;;;Type=WiFi Adapter|Model=USB WiFi Adapter Archer T3U
-Ubiquiti UniFi Dream Router;Ubiquiti;computer-accessories;199;199;0;0;10;;;Type=Router|Model=UniFi Dream Router
 Ugreen 100W USB-C Charger;Ugreen;chargers;49;49;0;0;10;;;Type=Charger|Model=100W USB-C Charger|Output=100W
 Ugreen USB-C Docking Station;Ugreen;computer-accessories;89;89;0;0;10;;;Type=Docking Station|Model=USB-C Docking Station
 ViewSonic VX2718 Gaming Monitor;ViewSonic;monitors;189;189;0;0;10;;;Type=Gaming Monitor|Model=VX2718 Gaming Monitor
-vivo V30 Pro;vivo;smartphones;549;549;0;0;10;;;Type=Smartphone|Model=V30 Pro
 WD Black SN850X 2TB SSD;WD;storage;159;159;0;0;10;;;Type=SSD|Model=Black SN850X 2TB SSD|Capacity=2TB
 Xiaomi Redmi Note 12;Xiaomi;smartphones;179;179;0;0;10;;;Type=Smartphone|Model=Redmi Note 12
 Xiaomi Redmi Note 13 Pro;Xiaomi;smartphones;299;299;0;0;10;;;Type=Smartphone|Model=Redmi Note 13 Pro

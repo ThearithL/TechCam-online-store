@@ -15,7 +15,9 @@ const getJson = async (url) => { const r = await fetch(url); if (!r.ok) throw ne
 
 export async function autoSeed() {
   await seedCatalog()
+  removeNoLogoBrands()
   seedAssets()
+  seedLogos()
 }
 
 async function seedCatalog() {
@@ -57,7 +59,20 @@ async function seedCatalog() {
 // Separate flag, so browsers that already loaded the catalog get these too. Fills only what is
 // empty, never overwrites a logo or banner you set in Admin, and runs once per browser.
 const ASSET_FLAG = 'assetsSeeded'
-const LOGO_BRANDS = new Set('acer amd anker apple asus belkin corsair dell hp hyperx jbl keychron lenovo lg logitech msi oppo razer samsung sandisk sony spigen targus ugreen wd xiaomi'.split(' '))
+// Logo files that really exist in public/catalog/logos (key = brand name lowercased, letters/digits only).
+// A brand NOT listed here has no real logo, so it is not sold in the shop (see removeNoLogoBrands below).
+const LOGO_FILE = Object.fromEntries(Object.entries({
+  acer: 'acer.png', akko: 'akko.ico', amd: 'amd.png', anker: 'anker.png', aoc: 'aoc.png', apple: 'apple.png', asrock: 'asrock.png',
+  asus: 'asus.png', baseus: 'baseus.png', beelink: 'beelink.png', belkin: 'belkin.png', corsair: 'corsair.png', crucial: 'crucial.png',
+  dell: 'dell.png', ducky: 'ducky.png', evga: 'evga.png', gainward: 'gainward.png', gigabyte: 'gigabyte.png', glorious: 'glorious.png',
+  hp: 'hp.png', hyperx: 'hyperx.png', intel: 'intel.png', jbl: 'jbl.png', keychron: 'keychron.png', kingston: 'kingston.png',
+  lenovo: 'lenovo.png', lg: 'lg.png', lianli: 'lian_li.png', logitech: 'logitech.png', microsoft: 'microsoft.ico', msi: 'msi.png',
+  nothing: 'nothing.png', nvidia: 'nvidia.png', nzxt: 'nzxt.svg', oppo: 'oppo.png', palit: 'palit.png', pny: 'pny.png',
+  powercolor: 'powercolor.png', razer: 'razer.png', redragon: 'redragon.png', royalkludge: 'royal_kludge.png', samsung: 'samsung.png',
+  sandisk: 'sandisk.png', sapphire: 'sapphire.png', sony: 'sony.png', spigen: 'spigen.png', targus: 'targus.png',
+  thermaltake: 'thermaltake.png', ugreen: 'ugreen.png', viewsonic: 'viewsonic.png', wd: 'wd.png', xfx: 'xfx.png', xiaomi: 'xiaomi.png', zotac: 'zotac.png'
+}))
+const logoFor = (name) => LOGO_FILE[String(name).toLowerCase().replace(/[^a-z0-9]/g, '')]
 const P = '/catalog/photos/'
 const cat = (slug) => categoryService.all().find((c) => c.slug === slug || c.name.en.toLowerCase().replace(/\s+/g, '-') === slug)
 const shop = (slug) => (cat(slug) ? `/shop?category=${cat(slug).id}` : '/shop')
@@ -65,11 +80,6 @@ const shop = (slug) => (cat(slug) ? `/shop?category=${cat(slug).id}` : '/shop')
 function seedAssets() {
   try {
     if (read(ASSET_FLAG)) return
-    // brand logos: "Logitech" -> /catalog/logos/logitech.png
-    for (const b of brandService.all()) {
-      if (b.logo || !LOGO_BRANDS.has(b.name.toLowerCase().replace(/[^a-z0-9]/g, ''))) continue
-      brandService.update(b.id, { name: b.name, logo: `/catalog/logos/${b.name.toLowerCase().replace(/[^a-z0-9]/g, '')}.png` })
-    }
     // banners (only when none exist yet)
     if (!bannerService.all().length) {
       const hero = [
@@ -87,4 +97,33 @@ function seedAssets() {
     }
     write(ASSET_FLAG, true)
   } catch (e) { console.warn('[autoSeed] assets failed:', e) }
+}
+
+// Sets every brand's logo from the real file list above. It also repairs old links that pointed to files that do not exist
+// (e.g. /catalog/logos/intel.svg). Own flag (3), so browsers that were set up earlier get the fix too.
+function seedLogos() {
+  try {
+    if (read('logosSeeded') === 3) return
+    for (const b of brandService.all()) {
+      const file = logoFor(b.name)
+      if (file) brandService.update(b.id, { name: b.name, logo: '/catalog/logos/' + file })
+    }
+    write('logosSeeded', 3)
+  } catch (e) { console.warn('[autoSeed] logos failed:', e) }
+}
+
+// Products whose brand has no real logo are removed (and the empty brand with them). Runs once per browser.
+// Only the original catalog brands named below are removed; brands you added yourself in Admin are never deleted.
+const NO_LOGO_BRANDS = ['BenQ', 'Blue', 'Bose', 'Cooler Master', 'Elgato', 'Google', 'Motorola', 'OnePlus', 'Seagate', 'Sennheiser', 'SteelSeries', 'TP-Link', 'Ubiquiti', 'vivo']
+function removeNoLogoBrands() {
+  try {
+    if (read('noLogoRemoved') === 1) return
+    const bad = new Set(NO_LOGO_BRANDS.map((n) => n.toLowerCase()))
+    for (const b of brandService.all()) {
+      if (!bad.has(b.name.toLowerCase())) continue
+      for (const p of productService.all().filter((x) => x.brandId === b.id)) productService.remove(p.id)
+      brandService.remove(b.id)
+    }
+    write('noLogoRemoved', 1)
+  } catch (e) { console.warn('[autoSeed] no-logo cleanup failed:', e) }
 }

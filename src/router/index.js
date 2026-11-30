@@ -15,6 +15,7 @@ const routes = [
   { path: '/order-success/:orderId', component: V('checkout/OrderSuccessView'), meta: { ...customer, auth: true, title: 'Order placed' } },
   { path: '/login', component: V('auth/LoginView'), meta: { layout: 'auth', guest: true, title: 'Login' } },
   { path: '/register', component: V('auth/RegisterView'), meta: { layout: 'auth', guest: true, title: 'Register' } },
+  { path: '/forgot-password', component: V('auth/ForgotPasswordView'), meta: { layout: 'auth', guest: true, title: 'Forgot password' } },
   { path: '/account', component: V('account/AccountView'), meta: { ...customer, auth: true, tab: 'profile', title: 'My Profile' } },
   { path: '/account/settings', component: V('account/AccountView'), meta: { ...customer, auth: true, tab: 'settings', title: 'Account Settings' } },
   { path: '/orders', component: V('orders/OrdersView'), meta: { ...customer, auth: true, title: 'My Orders' } },

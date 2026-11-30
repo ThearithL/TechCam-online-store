@@ -17,6 +17,8 @@ export const useAuthStore = defineStore('auth', () => {
     register: (d) => wrap(userService.register(d)),
     login: (e, p, remember) => wrap(userService.login(e, p, remember)),
     logout: () => userService.logout(),
+    verifyReset: (e, ph) => wrap(userService.verifyReset(e, ph)),
+    resetPassword: (e, ph, pw) => wrap(userService.resetPassword(e, ph, pw)),
     createFirstAdmin: (d) => wrap(userService.createFirstAdmin(d)),
     adminLogin: (e, p) => wrap(userService.adminLogin(e, p)),
     adminLogout: () => userService.adminLogout(),

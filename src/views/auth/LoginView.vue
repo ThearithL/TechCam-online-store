@@ -29,7 +29,7 @@ function submit() {
       <FormField id="l-pw" :label="t('password')" :error="e.password">
         <div class="relative"><input id="l-pw" v-model="f.password" :type="show ? 'text' : 'password'" autocomplete="current-password" class="input pr-11" :class="e.password && 'input-error'" :aria-invalid="!!e.password" /><button type="button" class="absolute right-0 top-0 flex h-11 w-11 items-center justify-center text-slate-500" :aria-label="show ? 'Hide password' : 'Show password'" @click="show = !show"><component :is="show ? EyeOff : Eye" class="h-5 w-5" /></button></div>
       </FormField>
-      <div class="flex items-center justify-between text-sm"><label class="flex min-h-[44px] items-center gap-2"><input v-model="f.remember" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-blue-600" />{{ t('remember') }}</label></div>
+      <div class="flex items-center justify-between text-sm"><label class="flex min-h-[44px] items-center gap-2"><input v-model="f.remember" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-blue-600" />{{ t('remember') }}</label><RouterLink to="/forgot-password" class="font-semibold text-blue-600 hover:underline">{{ t('forgot') }}</RouterLink></div>
       <button class="btn-primary btn-lg w-full" type="submit">{{ t('login') }}</button>
     </form>
     <p class="mt-5 text-center text-sm text-slate-600">{{ t('noAccount') }} <RouterLink to="/register" class="font-semibold text-blue-600 hover:underline">{{ t('register') }}</RouterLink></p>

@@ -12,6 +12,9 @@ const normalize = (u) => (u.id && u.email && (u.role === 'customer' || u.role ==
 const col = createCollection('users', { normalize })
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase()
 const emailTaken = (email, exceptId) => col.all().some((u) => same(u.email, email) && u.id !== exceptId)
+// Phone numbers compared in one form: digits only, +855 / 855 prefix turned into a leading 0 (+855 12 345 678 == 012345678).
+const digits = (v) => { const d = String(v || '').replace(/\D/g, ''); return d.startsWith('855') ? '0' + d.slice(3) : d }
+const MAX_TRIES = 5, LOCK_MS = 5 * 60 * 1000
 const alive = (s) => !!s && typeof s === 'object' && typeof s.userId === 'string' && s.expires > Date.now()
 const session = (key) => { const s = read(key, null); return alive(s) ? s : null }
 
@@ -54,6 +57,26 @@ export const userService = {
     return ok(u)
   },
   adminLogout: () => removeKey('adminSession'),
+
+  // Forgot password (SIMULATED, not secure): the customer proves who they are with the email AND phone number on the account.
+  // After 5 wrong tries this browser is locked out for 5 minutes.
+  verifyReset(email, phone) {
+    const lock = read('resetLock', { n: 0, until: 0 })
+    if (lock.until > Date.now()) return fail('err.resetLocked', 'Too many attempts')
+    const u = col.all().find((x) => x.role === 'customer' && same(x.email, email) && x.phone && digits(x.phone) === digits(phone))
+    if (!u) {
+      const n = (lock.until && lock.until <= Date.now() ? 0 : lock.n) + 1
+      write('resetLock', n >= MAX_TRIES ? { n: 0, until: Date.now() + LOCK_MS } : { n, until: 0 })
+      return fail('err.resetMismatch', 'Email and phone number do not match an account')
+    }
+    return ok(u)
+  },
+  resetPassword(email, phone, newPw) {
+    const r = this.verifyReset(email, phone)
+    if (!r.ok) return r
+    removeKey('resetLock')
+    return col.update(r.data.id, { password: newPw })
+  },
 
   updateProfile(id, patch) {
     if (patch.email && emailTaken(patch.email, id)) return fail('err.emailTaken', 'Email already registered')

@@ -18,7 +18,7 @@ const link = 'flex h-12 items-center border-b-2 border-transparent px-3 text-sm 
           <button :class="link" aria-haspopup="true" @click="toggle">{{ t('nav.categories') }}<ChevronDown class="ml-1 h-4 w-4" /></button>
         </template>
         <RouterLink v-for="c in cs.categories" :key="c.id" :to="`/shop?category=${c.id}`" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-blue-50 hover:text-blue-600">
-          <component :is="iconFor(c.id)" class="h-4 w-4 text-cyan-500" />{{ loc(c.name) }}
+          <component :is="iconFor(c.slug, c.name?.en)" class="h-4 w-4 text-cyan-500" />{{ loc(c.name) }}
         </RouterLink>
       </Dropdown>
       <RouterLink v-for="l in after" :key="l.to" :to="l.to" :class="link" exact-active-class="!border-blue-600 !text-blue-600">{{ t(l.k) }}</RouterLink>
