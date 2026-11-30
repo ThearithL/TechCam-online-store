@@ -14,7 +14,7 @@ const used = ref(usage())
 const pct = computed(() => Math.min(100, Math.round((used.value.bytes / used.value.quota) * 100)))
 const mb = (b) => (b / 1024 / 1024).toFixed(2)
 function save() {
-  if (![f.rate, f.free, f.std, f.exp].every((v) => Number(v) >= 0) || !(Number(f.rate) > 0)) { err.value = 'Enter valid positive numbers (exchange rate must be above 0).'; return }
+  if (![f.rate, f.free, f.std, f.exp].every((v) => String(v).trim() !== '' && Number(v) >= 0) || !(Number(f.rate) > 0)) { err.value = 'Enter valid positive numbers (exchange rate must be above 0).'; return }
   err.value = ''
   const r = st.save({ exchangeRate: Number(f.rate), freeShippingThreshold: Number(f.free), deliveryFees: { standard: Number(f.std), express: Number(f.exp) } })
   toast.push(r.ok ? 'Settings saved' : r.message, r.ok ? 'success' : 'error')
@@ -62,7 +62,7 @@ function saveStore() {
       <p class="text-xs text-slate-500">~{{ mb(used.bytes) }} MB of ~{{ mb(used.quota) }} MB used ({{ pct }}%) <button class="ml-2 font-semibold text-blue-600 hover:underline" @click="used = usage()">Refresh</button></p>
     </div>
 
-    <div class="card space-y-3 p-5"><h2 class="font-bold">Clear all data</h2><p class="text-sm text-slate-500">Deletes every product, category, brand, banner, order, customer and admin account saved in this browser. The store goes back to empty.</p><button class="btn-danger" @click="confirm = true">Clear all data</button></div>
-    <ConfirmDialog v-model="confirm" title="Clear all data" message="Everything saved in this browser will be permanently deleted, including your admin account. Continue?" confirm-text="Delete everything" @confirm="admin.clearEverything()" />
+    <div class="card space-y-3 p-5"><h2 class="font-bold">Clear all data</h2><p class="text-sm text-slate-500">Deletes every product, category, brand, banner, order and customer saved in this browser. The store goes back to empty. The built-in admin account is not affected.</p><button class="btn-danger" @click="confirm = true">Clear all data</button></div>
+    <ConfirmDialog v-model="confirm" title="Clear all data" message="Everything saved in this browser will be permanently deleted. Continue?" confirm-text="Delete everything" @confirm="admin.clearEverything()" />
   </div>
 </template>

@@ -11,8 +11,8 @@ import { useAuthStore } from '@/stores/auth'
 import { useToast } from '@/composables/useToast'
 import { useI18n } from '@/composables/useI18n'
 const route = useRoute(), os = useOrderStore(), auth = useAuthStore(), toast = useToast(), { t } = useI18n(), confirm = ref(false)
-const order = computed(() => { const o = os.byId(route.params.id); return o && o.userId === auth.user.id ? o : null })
-const cancel = () => { if (os.cancelOwn(order.value.id, auth.user.id)) toast.push(t('toast.cancelled')) }
+const order = computed(() => { const o = os.byId(route.params.id); return o && o.userId === auth.user?.id ? o : null })
+const cancel = () => { if (order.value && os.cancelOwn(order.value.id, auth.user?.id)) toast.push(t('toast.cancelled')) }
 </script>
 <template>
   <div class="container-x py-6">
