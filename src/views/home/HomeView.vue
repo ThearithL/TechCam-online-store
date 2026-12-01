@@ -41,9 +41,10 @@ const trustItems = computed(() => (st.settings.freeShippingThreshold > 0 ? trust
   </EmptyState>
   <div v-else>
     <HeroSlider />
-    <section class="container-x mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+     <section class="container-x mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
       <div v-for="x in trustItems" :key="x[1]" class="flex items-center gap-3 rounded-xl bg-white p-3 text-sm font-medium shadow-card"><component :is="x[0]" class="h-6 w-6 shrink-0 text-blue-600" />{{ trustText(x[1]) }}</div>
     </section>
+  
     <!-- <section v-if="cs.categories.length" class="container-x py-10 md:py-16">
       <SectionHeader :title="t('shopByCat')" to="/categories" />
       <ul class="card grid grid-cols-1 gap-2 p-3 sm:grid-cols-2 md:grid-cols-3 md:p-4">
@@ -54,7 +55,7 @@ const trustItems = computed(() => (st.settings.freeShippingThreshold > 0 ? trust
         </li>
       </ul>
     </section> -->
-    <section v-if="featured.length" class="container-x pb-10 md:pb-16"><SectionHeader :title="t('featured')" to="/shop" /><ProductGrid :products="featured" cols="grid-cols-2 lg:grid-cols-4" /></section>
+    <section v-if="featured.length" class="container-x pb-10 md:pb-16"><SectionHeader :title="t('featured')" to="/shop" /><ProductGrid :products="featured" cols="grid-cols-1 lg:grid-cols-4" /></section>
     <section v-if="best.length" class="container-x pb-10 md:pb-16">
       <SectionHeader :title="t('bestSelling')" to="/shop?sort=best" />
       <div class="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-4 md:gap-4 md:overflow-visible md:px-0">
