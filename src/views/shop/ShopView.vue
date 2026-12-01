@@ -68,7 +68,7 @@ const title = computed(() => (f.value.category ? loc(cs.byId(f.value.category)?.
         <div v-if="chips.length" class="mb-4 flex flex-wrap gap-2">
           <button v-for="c in chips" :key="c.l" class="inline-flex min-h-[32px] items-center gap-1 rounded-full bg-blue-50 px-3 text-xs font-semibold text-blue-700 hover:bg-blue-100" @click="apply(c.p)">{{ c.l }}<X class="h-3 w-3" /></button>
         </div>
-        <div v-if="loading" class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4"><SkeletonCard v-for="i in 8" :key="i" /></div>
+        <div v-if="loading" class="grid grid-cols-1 gap-3 md:grid-cols-3 xl:grid-cols-4"><SkeletonCard v-for="i in 8" :key="i" /></div>
         <EmptyState v-else-if="!ps.products.length" :icon="PackageOpen" :title="t('shop.empty')" :text="t('shop.empty.sub')"><RouterLink v-if="auth.isAdmin" to="/admin/products" class="btn-primary">{{ t('shop.addFirst') }}</RouterLink></EmptyState>
         <EmptyState v-else-if="!results.length" :icon="SearchX" :title="t('noResults')" :text="t('noResults.sub')"><button class="btn-primary" @click="reset">{{ t('clearAll') }}</button></EmptyState>
         <template v-else>
