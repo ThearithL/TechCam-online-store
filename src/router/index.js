@@ -67,8 +67,12 @@ router.beforeEach((to) => {
   if (to.meta.guest && auth.isLoggedIn) return '/account'
 })
 
-router.afterEach((to) => {
+const isAdminPath = (p) => p === '/admin' || p.startsWith('/admin/')
+
+router.afterEach((to, from) => {
   document.title = to.meta.title ? `${to.meta.title} | TechCam` : 'TechCam'
+  // Leaving the admin area ends the admin session, so coming back always asks for the admin login.
+  if (isAdminPath(from.path) && !isAdminPath(to.path)) useAuthStore().adminLogout()
 })
 
 export default router

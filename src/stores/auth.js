@@ -8,17 +8,12 @@ import { userService } from '@/services/userService'
 
 // The only admin account. Change these before you deploy.
 const ADMIN = { name: 'Admin', email: 'admin@techcam.com', password: 'Admin@123' }
-const KEY = 'techcam_admin_session'
 
-// sessionStorage: the admin stays signed in on refresh, but must sign in again
-// after closing the tab or browser.
-function loadAdmin() {
-  try {
-    const s = JSON.parse(sessionStorage.getItem(KEY) || 'null')
-    // Only trust a session that matches the built-in admin account exactly.
-    return s && s.email === ADMIN.email ? { name: ADMIN.name, email: ADMIN.email } : null
-  } catch { return null }
-}
+// The admin session lives in memory ONLY - it is never saved to localStorage or sessionStorage.
+// So the admin login is asked every time: after a refresh, after closing the tab, and after
+// leaving the admin area (see router.afterEach). Nothing stored in the browser can be edited
+// to skip the login. Old saved sessions from earlier versions are deleted here.
+try { sessionStorage.removeItem('techcam_admin_session'); localStorage.removeItem('techcam:adminSession') } catch { /* ignore */ }
 
 export const useAuthStore = defineStore('auth', () => {
   // ---- Customer side (userService, stored in localStorage) ----
@@ -31,20 +26,18 @@ export const useAuthStore = defineStore('auth', () => {
   const isLoggedIn = computed(() => !!user.value)
 
   // ---- Admin side (self-contained, separate from customers) ----
-  const admin = ref(loadAdmin())
+  const admin = ref(null)
   const isAdmin = computed(() => !!admin.value)
 
   function adminLogin(email, password) {
     const ok = String(email || '').trim().toLowerCase() === ADMIN.email && password === ADMIN.password
     if (!ok) return { ok: false, message: 'Invalid admin credentials.' }
     admin.value = { name: ADMIN.name, email: ADMIN.email }
-    try { sessionStorage.setItem(KEY, JSON.stringify(admin.value)) } catch { /* ignore */ }
     return { ok: true }
   }
 
   function adminLogout() {
     admin.value = null
-    try { sessionStorage.removeItem(KEY) } catch { /* ignore */ }
   }
 
   const wrap = (r) => (r.ok ? { ok: true } : { ok: false, error: r.error, message: r.message })
