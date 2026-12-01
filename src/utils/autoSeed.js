@@ -15,6 +15,8 @@ const getJson = async (url) => { const r = await fetch(url); if (!r.ok) throw ne
 
 export async function autoSeed() {
   await seedCatalog()
+  await seedCategoryImages()
+  await repairProductImages()
   removeNoLogoBrands()
   seedAssets()
   seedLogos()
@@ -126,4 +128,38 @@ function removeNoLogoBrands() {
     }
     write('noLogoRemoved', 1)
   } catch (e) { console.warn('[autoSeed] no-logo cleanup failed:', e) }
+}
+
+// Repair 1: categories created before the icon files were bundled have no image, so the card showed
+// only a Lucide icon. Fills ONLY empty category images (never overwrites one you set in Admin). Runs once.
+async function seedCategoryImages() {
+  try {
+    if (read('catImagesSeeded') === 1) return
+    const seed = (await getJson('/data/techcam-data.json'))['techcam:categories'] || []
+    for (const c of seed) {
+      const have = categoryService.all().find((x) => x.name.en.toLowerCase() === c.name.en.toLowerCase())
+      if (have && !have.image && c.image) categoryService.update(have.id, { en: have.name.en, km: have.name.km, description: have.description.en, image: c.image })
+    }
+    write('catImagesSeeded', 1)
+  } catch (e) { console.warn('[autoSeed] category images failed:', e) }
+}
+
+// Repair 2: products saved with no picture, an old generated SVG, or an old /products/ path get their
+// real photo from public/catalog/products.csv (matched by product name). Products with a photo path or an
+// image you uploaded in Admin are left alone. Runs once.
+async function repairProductImages() {
+  try {
+    if (read('productImagesFixed') === 1) return
+    const res = await fetch('/catalog/products.csv')
+    if (!res.ok) return
+    const rows = parseFile(await res.text(), 'products.csv')
+    const byName = new Map(rows.map((r) => [String(r.name).trim().toLowerCase(), String(r.images || '').split('|').map((s) => s.trim()).filter(Boolean)]))
+    for (const p of productService.all()) {
+      const first = String(p.images?.[0] || '')
+      if (first && !first.startsWith('data:image/svg') && !first.startsWith('/products/')) continue
+      const files = byName.get(String(p.name).trim().toLowerCase())
+      if (files?.length) productService.update(p.id, { images: files.map((n) => (n.startsWith('/') ? n : '/catalog/photos/' + n)) })
+    }
+    write('productImagesFixed', 1)
+  } catch (e) { console.warn('[autoSeed] product images repair failed:', e) }
 }

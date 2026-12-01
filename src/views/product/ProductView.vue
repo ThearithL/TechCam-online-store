@@ -80,8 +80,8 @@ function buyNow() { const r = addToCart(product.value, color.value, qty.value); 
       </div>
     </section>
 
-    <section v-if="related.length" class="mt-12"><SectionHeader :title="t('related')" /><ProductGrid :products="related" cols="grid-cols-2 lg:grid-cols-4" /></section>
-    <section v-if="recent.length" class="mt-12"><SectionHeader :title="t('recent')" /><ProductGrid :products="recent" cols="grid-cols-2 lg:grid-cols-4" /></section>
+    <section v-if="related.length" class="mt-12"><SectionHeader :title="t('related')" /><ProductGrid :products="related" cols="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" /></section>
+    <section v-if="recent.length" class="mt-12"><SectionHeader :title="t('recent')" /><ProductGrid :products="recent" cols="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" /></section>
 
     <div class="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-slate-200 bg-white p-3 md:hidden">
       <div class="min-w-0 flex-1"><p class="truncate text-xs text-slate-500">{{ product.name }}</p><p class="font-bold">{{ money(unitPrice(product)) }}</p></div>
