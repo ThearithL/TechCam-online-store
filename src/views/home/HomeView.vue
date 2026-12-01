@@ -26,7 +26,7 @@ const best = computed(() => ps.bestSelling.slice(0, 8))
 const fresh = computed(() => ps.latest.slice(0, 4))
 const offers = computed(() => ps.products.filter(hasDiscount).sort((a, b) => discountPct(b) - discountPct(a)).slice(0, 4))
 const maxOff = computed(() => Math.max(0, ...ps.products.map(discountPct)))
-const HOME_CATS = 5 // homepage shows only the first 5 categories; "View all" opens /categories with every one
+const HOME_CATS = 5
 const homeCats = computed(() => cs.categories.slice(0, HOME_CATS))
 const storeEmpty = computed(() => !ps.products.length && !cs.categories.length && !brands.brands.length && !banners.banners.length)
 const trust = [[Truck, 'trust.ship'], [RotateCcw, 'trust.return'], [ShieldCheck, 'trust.warranty'], [Headset, 'trust.support']]
@@ -34,6 +34,7 @@ const freeFrom = computed(() => money(st.settings.freeShippingThreshold))
 const trustText = (k) => t(k, { n: freeFrom.value })
 const trustItems = computed(() => (st.settings.freeShippingThreshold > 0 ? trust : trust.slice(1)))
 </script>
+
 <template>
   <EmptyState v-if="storeEmpty" :icon="Store" :title="t('home.empty')" :text="t('home.empty.sub')">
     <RouterLink v-if="auth.isAdmin" to="/admin" class="btn-primary">{{ t('home.openAdmin') }}</RouterLink>
@@ -41,10 +42,10 @@ const trustItems = computed(() => (st.settings.freeShippingThreshold > 0 ? trust
   </EmptyState>
   <div v-else>
     <HeroSlider />
-     <section class="container-x mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <section class="container-x mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
       <div v-for="x in trustItems" :key="x[1]" class="flex items-center gap-3 rounded-xl bg-white p-3 text-sm font-medium shadow-card"><component :is="x[0]" class="h-6 w-6 shrink-0 text-blue-600" />{{ trustText(x[1]) }}</div>
     </section>
-  
+
     <!-- <section v-if="cs.categories.length" class="container-x py-10 md:py-16">
       <SectionHeader :title="t('shopByCat')" to="/categories" />
       <ul class="card grid grid-cols-1 gap-2 p-3 sm:grid-cols-2 md:grid-cols-3 md:p-4">
@@ -55,6 +56,7 @@ const trustItems = computed(() => (st.settings.freeShippingThreshold > 0 ? trust
         </li>
       </ul>
     </section> -->
+
     <section v-if="featured.length" class="container-x pb-10 md:pb-16"><SectionHeader :title="t('featured')" to="/shop" /><ProductGrid :products="featured" cols="grid-cols-1 lg:grid-cols-4" /></section>
     <section v-if="best.length" class="container-x pb-10 md:pb-16">
       <SectionHeader :title="t('bestSelling')" to="/shop?sort=best" />
