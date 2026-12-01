@@ -13,6 +13,7 @@ export const useOrderStore = defineStore('orders', () => {
     create: (d) => { const r = orderService.create(d); return r.ok ? { ok: true, order: r.data } : { ok: false, error: r.error, name: r.name, message: r.message } },
     nextStatuses: (o) => orderService.nextStatuses(o),
     updateStatus: (id, s) => orderService.updateStatus(id, s).ok,
+    markPaid: (id) => orderService.markPaid(id).ok,
     cancelOwn: (id, uid) => orderService.cancelOwn(id, uid).ok
   }
 })

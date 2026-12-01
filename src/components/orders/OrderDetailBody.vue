@@ -23,6 +23,7 @@ const { t, date, money } = useI18n(), ps = useProductStore()
         <p v-if="order.customer.notes" class="mt-1 text-sm text-slate-500">“{{ order.customer.notes }}”</p>
         <p class="mt-3 text-sm"><span class="text-slate-500">{{ t('deliveryMethod') }}:</span> {{ t('del.' + order.deliveryMethod) }}</p>
         <p class="text-sm"><span class="text-slate-500">{{ t('paymentMethod') }}:</span> {{ t('pay.' + order.paymentMethod) }}</p>
+        <p class="text-sm"><span class="text-slate-500">{{ t('paymentStatus') }}:</span> <span :class="order.paymentStatus === 'paid' ? 'font-semibold text-green-700' : 'font-semibold text-amber-700'">{{ t('payStatus.' + (order.paymentStatus || 'unpaid')) }}</span></p>
       </div>
       <div class="card p-4 sm:p-5"><h2 class="mb-3 font-bold">{{ t('total') }}</h2><CartSummary :totals="order" /></div>
     </div>

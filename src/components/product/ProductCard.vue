@@ -18,8 +18,8 @@ const isNew = computed(() => Date.now() - new Date(props.product.createdAt).getT
 </script>
 <template>
   <article class="card group flex h-full flex-col overflow-hidden transition duration-200 hover:-translate-y-0.5 hover:shadow-hover">
-    <div class="relative aspect-square bg-white">
-      <RouterLink :to="`/product/${product.id}`" tabindex="-1" aria-hidden="true">
+    <div class="relative aspect-[4/3] bg-white sm:aspect-square">
+      <RouterLink :to="`/product/${product.id}`" tabindex="-1" aria-hidden="true" class="block h-full w-full">
         <SafeImage :src="product.images[0]" :alt="product.name" loading="lazy" :class="['h-full w-full object-contain p-3', out && 'opacity-60 grayscale']" />
       </RouterLink>
       <div class="absolute left-2 top-2 flex flex-col items-start gap-1">

@@ -13,9 +13,11 @@ export function calcTotals(lines, method, settings) {
     count += l.qty
   }
   const net = subtotal - discount
+  // A threshold of 0 means "no free shipping", not "always free" (the Home page treats 0 the same way).
+  const free = settings.freeShippingThreshold > 0 && net >= settings.freeShippingThreshold
   const deliveryFee = !lines.length ? 0
     : method === 'express' ? settings.deliveryFees.express
-    : net >= settings.freeShippingThreshold ? 0 : settings.deliveryFees.standard
+    : free ? 0 : settings.deliveryFees.standard
   return { subtotal: r2(subtotal), discount: r2(discount), deliveryFee: r2(deliveryFee), total: r2(net + deliveryFee), count }
 }
 
@@ -25,7 +27,7 @@ export function buildOrder({ id, user, customer, lines, method, payment, setting
   return {
     id, userId: user.id, customer,
     items: lines.map((l) => ({ productId: l.product.id, name: l.product.name, color: l.color, qty: l.qty, unitPrice: unitPrice(l.product), originalPrice: l.product.price })),
-    deliveryMethod: method, paymentMethod: payment,
+    deliveryMethod: method, paymentMethod: payment, paymentStatus: 'unpaid',
     subtotal: t.subtotal, discount: t.discount, deliveryFee: t.deliveryFee, total: t.total,
     status, statusHistory: [{ status, at: createdAt }], createdAt
   }

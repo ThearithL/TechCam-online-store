@@ -5,7 +5,10 @@ import { buildOrder } from '@/utils/pricing'
 import { newOrderId } from '@/utils/ids'
 
 export const STATUSES = ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled']
-const normalize = (o) => (o.id && Array.isArray(o.items) && o.customer && typeof o.customer === 'object' ? { statusHistory: [], ...o, status: STATUSES.includes(o.status) ? o.status : 'pending' } : null)
+export const PAY_STATUSES = ['unpaid', 'paid']
+// Older orders have no paymentStatus: a delivered cash-on-delivery order was paid, everything else counts as unpaid.
+const payStatusOf = (o) => (PAY_STATUSES.includes(o.paymentStatus) ? o.paymentStatus : o.status === 'delivered' && o.paymentMethod === 'cod' ? 'paid' : 'unpaid')
+const normalize = (o) => (o.id && Array.isArray(o.items) && o.customer && typeof o.customer === 'object' ? { statusHistory: [], ...o, status: STATUSES.includes(o.status) ? o.status : 'pending', paymentStatus: payStatusOf(o) } : null)
 const col = createCollection('orders', { normalize })
 
 export const orderService = {
@@ -30,18 +33,26 @@ export const orderService = {
     if (!adj.ok) { col.remove(order.id); return adj }
     return ok(order)
   },
-  // Forward only; cancel allowed before shipping.
+  // One step forward at a time (no skipping stages); cancel allowed before shipping.
   nextStatuses(o) {
     if (o.status === 'delivered' || o.status === 'cancelled') return []
-    const fwd = STATUSES.slice(STATUSES.indexOf(o.status) + 1, 5)
-    return o.status === 'shipped' ? fwd : [...fwd, 'cancelled']
+    const next = STATUSES[STATUSES.indexOf(o.status) + 1]
+    return o.status === 'shipped' ? [next] : [next, 'cancelled']
   },
   updateStatus(id, status) {
     const o = col.get(id)
     if (!o || !this.nextStatuses(o).includes(status)) return fail('invalid', 'Status change not allowed')
-    const r = col.update(id, { status, statusHistory: [...o.statusHistory, { status, at: new Date().toISOString() }] })
+    const patch = { status, statusHistory: [...o.statusHistory, { status, at: new Date().toISOString() }] }
+    if (status === 'delivered' && o.paymentMethod === 'cod') patch.paymentStatus = 'paid' // cash is collected on delivery
+    const r = col.update(id, patch)
     if (r.ok && status === 'cancelled') productService.adjustMany(o.items.map((i) => ({ id: i.productId, stockDelta: i.qty, soldDelta: -i.qty })))
     return r
+  },
+  // Bank transfer / other: the admin confirms the money arrived.
+  markPaid(id) {
+    const o = col.get(id)
+    if (!o || o.status === 'cancelled' || o.paymentStatus === 'paid') return fail('invalid', 'Order cannot be marked as paid')
+    return col.update(id, { paymentStatus: 'paid', paidAt: new Date().toISOString() })
   },
   cancelOwn(id, userId) { const o = col.get(id); return o && o.userId === userId && o.status === 'pending' ? this.updateStatus(id, 'cancelled') : fail('invalid', 'Order cannot be cancelled') }
 }

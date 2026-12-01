@@ -24,7 +24,7 @@ const check = (k) => { errors[k] = rules[k](form[k]) }
 const msg = (k) => (errors[k] ? t(errors[k]) : '')
 const items = computed(() => cart.lines.map((l) => ({ image: l.product.images[0], name: l.product.name, color: l.color, qty: l.qty, price: unitPrice(l.product) })))
 const totals = computed(() => cart.totals(method.value))
-const fee = (m) => (m === 'express' ? st.settings.deliveryFees.express : cart.totals('standard').subtotal - cart.totals('standard').discount >= st.settings.freeShippingThreshold ? 0 : st.settings.deliveryFees.standard)
+const fee = (m) => cart.totals(m).deliveryFee // one rule for the fee: calcTotals in utils/pricing.js
 onMounted(() => { if (cart.checkStock()) toast.push(t('toast.cartAdjusted'), 'warning') })
 watch(() => cart.lines.length, (n) => { if (!n && !placed.value) router.replace('/cart') })
 
