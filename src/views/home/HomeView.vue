@@ -63,11 +63,11 @@ const trustItems = computed(() => (st.settings.freeShippingThreshold > 0 ? trust
       </div>
     </section>
     <section v-if="banners.activePromo.length" class="container-x pb-10 md:pb-16"><PromoBanners /></section>
-    <section v-if="fresh.length" class="container-x pb-10 md:pb-16"><SectionHeader :title="t('newArrivals')" to="/shop?sort=newest" /><ProductGrid :products="fresh" cols="grid-cols-2 lg:grid-cols-4" /></section>
+    <section v-if="fresh.length" class="container-x pb-10 md:pb-16"><SectionHeader :title="t('newArrivals')" to="/shop?sort=newest" /><ProductGrid :products="fresh" cols="grid-cols-1 lg:grid-cols-4" /></section>
     <section v-if="offers.length" class="bg-gradient-to-r from-navy-900 to-blue-700 py-10 text-white md:py-14">
       <div class="container-x">
         <div class="mb-6 flex flex-wrap items-end justify-between gap-3"><div><h2 class="text-2xl font-bold md:text-4xl">{{ t('offers.upto', { n: maxOff }) }}</h2><p class="mt-1 text-blue-100">{{ t('offers.sub') }}</p></div><RouterLink to="/shop?discount=1" class="btn bg-white text-blue-700 hover:bg-blue-50">{{ t('viewAll') }}</RouterLink></div>
-        <ProductGrid :products="offers" cols="grid-cols-2 lg:grid-cols-4" />
+        <ProductGrid :products="offers" cols="grid-cols-1 lg:grid-cols-4" />
       </div>
     </section>
     <section class="container-x py-10 md:py-16"><SectionHeader :title="t('whyChoose')" /><WhyChoose /></section>
