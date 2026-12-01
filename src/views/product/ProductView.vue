@@ -55,7 +55,7 @@ function buyNow() { const r = addToCart(product.value, color.value, qty.value); 
           <QuantitySelector v-model="qty" :max="product.stock" />
           <span v-if="!out" class="text-xs text-slate-500">{{ product.stock }} {{ t('available') }}</span>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 gap-3">
           <button class="btn-primary btn-lg" :disabled="out" @click="add"><ShoppingCart class="h-5 w-5" />{{ t('addToCart') }}</button>
           <button class="btn-secondary btn-lg" :disabled="out" @click="buyNow">{{ t('buyNow') }}</button>
         </div>
