@@ -8,7 +8,8 @@ import { clearAll } from '@/utils/storage'
 // Dashboard aggregates are computed live from the other stores.
 export const useAdminStore = defineStore('admin', () => {
   const ps = useProductStore(), os = useOrderStore(), auth = useAuthStore()
-  const valid = computed(() => os.orders.filter((o) => o.status !== 'cancelled'))
+  // Revenue counts only money received: paid orders that are not cancelled (COD becomes paid when delivered).
+  const valid = computed(() => os.orders.filter((o) => o.status !== 'cancelled' && o.paymentStatus === 'paid'))
   const stats = computed(() => ({
     products: ps.products.length,
     orders: os.orders.length,
