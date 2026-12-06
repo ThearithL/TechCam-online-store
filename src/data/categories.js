@@ -1,6 +1,6 @@
 import { categoryImage } from '@/utils/images'
 const C = [
-  ['desktops', 'Desktop Computers', 'កុំព្យូទ័រតុ', 'Powerful tower and all-in-one PCs for home and office.'],
+  ['desktops', 'Desktop Computers', 'កុំព្យូទ័រលើតុ', 'Powerful tower and all-in-one PCs for home and office.'],
   ['laptops', 'Laptops', 'កុំព្យូទ័រយួរដៃ', 'Gaming, student and business laptops from top brands.'],
   ['smartphones', 'Smartphones', 'ស្មាតហ្វូន', 'Latest iPhone, Samsung, Xiaomi and OPPO phones.'],
   ['tablets', 'Tablets', 'ថេប្លេត', 'Tablets for learning, drawing and entertainment.'],
