@@ -1,1 +1,0 @@
-const t=s=>String(s??"").trim().length>0,i=s=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s||"").trim()),r=s=>/^(\+855|0)[1-9]\d{7,8}$/.test(String(s||"").replace(/[\s-]/g,""));export{r as a,i,t as r};
